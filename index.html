@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<title>Jesse Kimie-Brylka</title>
+<meta content="Jesse Kimie-Brylka | Mechanical Engineer Portfolio" property="og:title"/><meta content="Robotics, medical devices, and hardware projects: CAD, prototyping, motor control, and testing." property="og:description"/><meta content="https://jessekimib.github.io/thumbnail.png" property="og:image"/><meta content="https://jessekimib.github.io/" property="og:url"/><meta content="website" property="og:type"/><meta content="summary_large_image" name="twitter:card"/><script>window.goatcounter={no_onload:true};function gcCount(){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:location.pathname+location.hash,title:document.title});}}catch(e){}}window.addEventListener('hashchange',gcCount);</script><script async="" data-goatcounter="https://jessekimib.goatcounter.com/count" onload="gcCount()" src="//gc.zgo.at/count.js"></script><title>Jesse Kimie-Brylka</title>
 <meta content="Engineering portfolio of Jesse Kimie-Brylka, mechanical engineer (UCLA 2026): robotics, mechatronics, and medical device hardware." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -929,6 +929,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     }
     show(h);
     try { history.replaceState(null, '', '#' + h); } catch (err) {}
+    if (window.gcCount) gcCount();
   });
   // Category filters: counts come from each card's data-cats, so new projects only need tags.
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
