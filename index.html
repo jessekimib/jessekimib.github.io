@@ -246,15 +246,8 @@ footer { display: grid; gap: 12px; }
 
 /* Photos and process section */
 .photo { margin: 0; display: grid; gap: 6px; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; align-items: start; }
-.gallery .photo img { width: 100%; height: auto; }
-.lean-body { display: grid; gap: 22px; padding: 22px 24px 26px; }
-.wip-note { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.02em; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 12px; }
 .work-note { margin: -10px 0 0; padding: 10px 14px; font-size: 1.02rem; line-height: 1.5; color: var(--accent); background: var(--accent-soft); border-left: 3px solid var(--accent); opacity: 0.85; max-width: 70ch; }
 .work-note strong { font-weight: 600; }
-.lean-extra { display: grid; gap: 10px; max-width: 80ch; }
-.lean-extra h4 { margin: 6px 0 0; }
-
 .xref { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .xref:hover { color: var(--accent); text-decoration-style: solid; }
 .xref-flash { outline: 2px solid var(--accent); outline-offset: 6px; transition: outline-color 1.2s ease; }
@@ -332,6 +325,89 @@ figure.pending { display: none; }
 .brief-more[open] > summary .when-open { display: inline; }
 .brief-more[open] > summary .when-closed { display: none; }
 .brief-detail { display: grid; gap: 18px; padding-top: 18px; }
+/* Project header facts laid out across, shared by both tabs */
+.gspec-row { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid var(--rule); }
+.gspec-row > div { grid-template-columns: minmax(0, 1fr); gap: 2px; border-bottom: 0; border-right: 1px solid var(--rule); padding: 9px 12px 8px; }
+.gspec-row > div:last-child { border-right: 0; }
+.gspec-row > div[data-k="outcome"] { grid-column: span 2; }
+@media (max-width: 560px) { .gspec-row > div[data-k="outcome"] { grid-column: auto; } .gspec-row > div { border-right: 0; border-bottom: 1px solid var(--rule); } }
+.brief-body .dims { margin: 0; }
+/* Lead photo beside the summary, so every project opens on a picture of the work */
+.brief-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: 16px 26px; align-items: start; }
+.brief-top.nohero { grid-template-columns: minmax(0, 1fr); }
+.brief-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.phero { appearance: none; padding: 0; margin: 0; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; display: block; width: 100%; }
+.phero img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+.phero:hover img { transform: scale(1.03); }
+.phero.contain img { object-fit: contain; padding: 10px; }
+.phero:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 820px) { .brief-top { grid-template-columns: minmax(0, 1fr); } .phero { order: -1; aspect-ratio: 16 / 10; } }
+@media (prefers-reduced-motion: reduce) { .phero img { transition: none; } }
+/* Overview side column: skills, then the photo grid */
+.ov-side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.ov-side .pstrip { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+/* Write-up figures open in the same viewer */
+.pane-wu figure.photo img { cursor: zoom-in; }
+figure.photo.wide { max-width: 1040px; }
+/* Tabs: two clear ways into each project */
+.ptabs { display: flex; gap: 0; margin: 18px 24px 0; border-bottom: 1.5px solid var(--accent); }
+.ptab { appearance: none; background: transparent; border: 1.5px solid transparent; border-bottom: 0; margin-bottom: -1.5px;
+  padding: 11px 20px 10px; font: inherit; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-soft); cursor: pointer; }
+.ptab:hover { color: var(--accent); }
+.ptab[aria-selected="true"] { color: var(--accent); background: var(--sheet); border-color: var(--accent); }
+.ptab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ptab .rt { text-transform: none; letter-spacing: 0.02em; opacity: 0.75; }
+.pane { display: grid; }
+.pane-ov { gap: 26px; padding: 22px 24px 30px; }
+.pane-ov .glance-main { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+@media (max-width: 820px) { .pane-ov .glance-main { grid-template-columns: minmax(0, 1fr); } }
+.pane-ov .gskills { border-top: 0; padding-top: 0; align-content: start; }
+.pphotos { display: grid; gap: 10px; }
+.pphotos .label { font-size: 0.66rem; color: var(--accent); }
+.pcount { color: var(--ink-soft); margin-left: 6px; }
+.pstrip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pthumb { appearance: none; padding: 0; border: 1px solid var(--rule); background: var(--paper); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; display: block; }
+.pthumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s ease; }
+.pthumb:hover img { transform: scale(1.04); }
+.pthumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pnote { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+.pgo { justify-self: start; appearance: none; background: var(--accent); color: var(--sheet); border: 0; padding: 11px 18px; cursor: pointer;
+  font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.pgo:hover { filter: brightness(1.1); }
+.revlog > summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); padding: 8px 0; }
+.pane-wu .wu-take { margin: 6px 24px 28px; }
+.card-rt { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; color: var(--ink-soft); text-transform: uppercase; }
+.card-rt.full { color: var(--accent); font-weight: 600; }
+/* Short-form projects: condensed breakdown in place of the long write-up */
+.ptab[disabled] { cursor: default; opacity: 0.55; }
+.ptab[disabled]:hover { color: inherit; }
+.sf-note { margin: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); }
+.sf-break { display: grid; gap: 22px; padding: 22px 24px 28px; }
+.sf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px 36px; align-items: start; }
+.sf-sec { display: grid; gap: 8px; min-width: 0; }
+.sf-sec h4 { margin: 0; display: flex; gap: 10px; align-items: baseline; }
+.sf-n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); }
+.pane-ov .ov-notes { display: grid; gap: 8px; }
+.brief-main .note.top-note { margin: 0; max-width: 70ch; padding: 10px 14px; font-size: 0.95rem; line-height: 1.5; color: var(--accent); background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.sf-break.has-photos { grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); align-items: start; column-gap: 32px; }
+.sf-break.has-photos .sf-note { grid-column: 1 / -1; }
+.sf-photos { position: sticky; top: 72px; }
+.sf-photos .pstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 900px) { .sf-break.has-photos { grid-template-columns: minmax(0, 1fr); } .sf-photos { position: static; } .sf-photos .pstrip { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); } }
+@media (max-width: 560px) { .sf-break { padding: 18px 12px 24px; } }
+/* Photo viewer */
+.lb { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 14, 16, 0.97); display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; padding: 24px 8px; }
+.lb[hidden] { display: none !important; }
+.lb-fig { margin: 0; display: grid; justify-items: center; gap: 10px; max-height: 100%; }
+.lb-fig img { max-width: 100%; max-height: calc(100vh - 170px); object-fit: contain; background: #000; }
+.lb-fig figcaption { color: #e8ecec; font-size: 0.92rem; line-height: 1.45; text-align: center; max-width: 80ch; }
+.lb-n { color: #9aa6aa; font-family: var(--font-mono); font-size: 0.72rem; }
+.lb button { appearance: none; background: transparent; border: 0; color: #fff; cursor: pointer; font-size: 2.6rem; line-height: 1; padding: 10px; }
+.lb button:hover { color: #9db3ff; }
+.lb-x { position: absolute; top: 10px; right: 16px; font-size: 2.2rem !important; }
+@media (max-width: 560px) { .ptabs { margin: 14px 12px 0; } .ptab { padding: 10px 12px; font-size: 0.7rem; } .pane-ov { padding: 18px 12px 24px; } .lb { grid-template-columns: 40px minmax(0, 1fr) 40px; } }
+
 @media (prefers-reduced-motion: reduce) { .brief-more > summary .chev { transition: none; } }
 @media (max-width: 560px) { .glance { margin: 14px 12px 4px; } .brief-body { padding: 14px; } }
 /* Code segments inside project sheets */
@@ -386,7 +462,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="section-head home">
 <h2 id="work-h">Selected Work</h2>
 <span class="label" id="proj-count">10 projects · click to open</span>
-</div><p class="work-note home"><strong>Site in progress.</strong> Project pages and other site content are still being written. For now each project has a summary and photos, with full write-ups on the way.</p>
+</div><p class="work-note home"><strong>Site in progress.</strong> Gracilift and the Robotic Feeding Arm have full write-ups. The other projects are in short form for now, with full write-ups on the way.</p>
 <div aria-label="Filter projects by category" class="filters home" role="group">
 <button aria-pressed="true" class="filter" data-filter="all" type="button">All</button>
 <button class="filter" data-filter="team" type="button">Team &amp; industry</button>
@@ -413,13 +489,13 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="card-body">
 <span class="label">Solo project · Winter 2026</span>
 <h3>Robotic Feeding Arm</h3>
-<p>A two-joint arm for my microcontrollers final project, designed, printed, wired, and programmed solo in about two weeks. Magnetic encoders over I2C and closed-loop joint control on a Raspberry Pi Pico 2.</p>
+<p>A two-joint assistive feeding arm I proposed for my microcontrollers final project, then designed, printed, wired, and programmed solo. Magnetic encoders over I2C and closed-loop joint control on a Raspberry Pi Pico 2.</p>
 <div class="chips"><span class="chip">SolidWorks</span><span class="chip">3D printing</span><span class="chip">Encoders</span><span class="chip">I2C</span><span class="chip">Motor control</span><span class="chip">Debugging</span></div>
 <span class="open">Open project →</span>
 </div>
 </a>
 <a class="card" data-cats="mechanical test manufacturing team" href="#mattel">
-<div class="thumb" data-slot="thumb-mattel"><span class="big">2,000+ trials</span><span class="mono">fixture: 6 → 72 in</span></div>
+<div class="thumb" data-slot="thumb-mattel"><span class="big">2,000+ trials</span><span class="mono">Photos coming soon</span></div>
 <div class="card-body">
 <span class="label">Internship · Summer 2025</span>
 <h3>Mattel: Hot Wheels Track Testing</h3>
@@ -429,17 +505,17 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 </a>
 <a class="card" data-cats="controls test mechanical team" href="#rov">
-<div class="thumb" data-slot="thumb-rov"><span class="big">150 m</span><span class="mono">planned dive depth</span></div>
+<div class="thumb" data-slot="thumb-rov"><span class="big">Deep-Sea ROV</span><span class="mono">Photos coming soon</span></div>
 <div class="card-body">
 <span class="label">Research lab · 2024–25</span>
 <h3>Deep-Sea ROV</h3>
-<p>Set leak-test criteria for the electronics housing and isolated a recurring leak with a pressurized bubble test.</p>
+<p>Set leak-test criteria for the electronics housing and narrowed a recurring leak to the rear plate with a pressurized bubble test.</p>
 <div class="chips"><span class="chip">Leak testing</span><span class="chip">Seals &amp; O-rings</span><span class="chip">Wiring</span><span class="chip">Root cause</span></div>
 <span class="open">Open project →</span>
 </div>
 </a>
 <a class="card" data-cats="medical mechanical manufacturing team" href="#verteflex">
-<div class="thumb thumb-img" data-slot="thumb-verteflex"><img alt="Labeled CAD render of the VertiFlex vest outer layer" src="img/vf-assembly-outer.jpg"/></div>
+<div class="thumb thumb-img thumb-photo" data-slot="thumb-verteflex"><img alt="The VertiFlex vest worn from behind, with two white thoracic pouches across the upper back" src="img/vf-thoracic-pouches.jpg" style="object-position:center 30%"/></div>
 <div class="card-body">
 <span class="label">Design team · 2023–24</span>
 <h3>VertiFlex</h3>
@@ -462,7 +538,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="thumb thumb-img thumb-photo" data-slot="thumb-ecg"><img alt="A green ECG waveform above a red frequency spectrum on a black background" src="img/ecg-trace-spectrum.jpg" style="object-position:center"/></div>
 <div class="card-body">
 <span class="label">Built solo</span>
-<h3>ECG &amp; EMG Front End</h3>
+<h3>ECG &amp; EMG Amplifier Circuit</h3>
 <p>A biopotential measurement circuit built from discrete stages, then taken apart one stage at a time to see what each one contributed.</p>
 <div class="chips"></div>
 <span class="open">Open project →</span>
@@ -517,11 +593,18 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 <div>
 <h4>What we built</h4>
-<p>Gracilift is a standing, adjustable device for practicing elbow flexion at home. In the simplest terms it is a machine that assists you through a bicep curl. The upper arm rests in a holder, a cuff straps to the wrist, and two cables run from the cuff up to a winding axle driven by a brushless motor. The patient picks an assistance level, and the motor supplies only part of the torque needed, so their own muscle still has to work. An EMG sensor on the bicep shows muscle activity <a class="xref" href="#gracilift-fig2">live on a screen</a>, to help them reconnect with the new muscle.</p>
+<p>Gracilift is a standing, adjustable device for practicing elbow flexion at home. In the simplest terms it is a machine that assists you through a bicep curl. The upper arm rests in a holder, a cuff straps to the wrist, and two cables run from the cuff up to a winding axle driven by a brushless motor. The patient picks an assistance level, and the motor supplies only part of the torque needed, so their own muscle still has to work. An EMG sensor on the bicep shows muscle activity <a class="xref" href="#gracilift-fig2">live on a screen</a>. When patients contract the right muscle they see the signal rise, and that visual feedback helps them relearn how to fire it.</p>
 </div>
 <div>
-
-
+<h4>My role</h4>
+<ul class="did">
+<li>Led the five-person team as project manager through a structured four-stage design review process (PDR, MCM, EDR for experimental design, and FDR), from defining the clinical problem with a UCLA surgeon to a validated prototype.</li>
+<li>Did about 80% of the team's CAD in SolidWorks: the arm holder, the electronics bay, the mounting features, and the <a class="xref" href="#gracilift-fig1">full device assembly</a>.</li>
+<li>Specced and wired the <a class="xref" href="#gracilift-fig8">24 V power system</a>, from the wall cord into the supply and through an inline fuse to the motor, checking each stage with a multimeter. Then got the brushless motor running under torque control over CAN.</li>
+<li>Tuned and extended the assist control code in Python: safety limits, adjustable assistance, slack take-up, and a calibration step that finds the top of a patient’s range on its own.</li>
+<li>Wrote documentation that let the team work in parallel: notes and guidelines with each CAD handoff, step-by-step motor setup and troubleshooting docs, and microcontroller setup for the EMG subsystem.</li>
+<li>Stepped outside the PM role whenever the schedule needed it: soldering, wiring, electrical tests, labeled schematics, test scripts for our early de-risking module, and helping assemble the device.</li>
+</ul>
 </div>
 </div>
 <div class="col">
@@ -542,45 +625,242 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div><span class="n">p = 0.0067</span><span class="k">EMG drop with assistance</span></div>
 </div>
 </div>
-</div><div class="lean-body"><div class="gallery"><figure class="photo" id="gracilift-fig3">
+</div>
+<!-- CONCEPT -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">From clinical need to concept</h4></div>
+<div class="process-grid">
+<div class="col">
+<p>We started by interviewing a UCLA surgeon who performs gracilis transfers, and worked at keeping our questions open so we wouldn't steer him toward a design we already had in mind. That conversation pointed us at the rehab after surgery. Patients do most of it at home between clinic visits, with no easy way to tell whether the new muscle is actually firing.</p>
+<p>From a wall of sticky notes we <a class="xref" href="#gracilift-fig3">narrowed to three concepts</a>, then scored them against ordinary rehab with a <a class="xref" href="#gracilift-pugh">weighted Pugh chart</a>. Many of the notes were the same motorized device with a different drive, so we grouped those into one concept, which left three that were different enough to compare. Comfort and safety carried the most weight. While the transferred muscle and the tissue around it are still healing, an arm that gets jerked or dropped can stretch or tear them. The stationary motorized device won clearly, mainly on adaptability, feedback, and feasibility within our budget. For adaptability we looked at fitting different body heights, whether it worked for both arms, and how often someone could use it in a day. We settled on a device someone can use at home, sitting or standing, at different arm angles, with either arm, since the injury can happen on either side.</p>
+<div class="table-scroll">
+<table aria-label="Weighted Pugh chart" class="tbl" id="gracilift-pugh">
+<thead><tr><th>Critical quality</th><th>Weight</th><th class="pick">Motorized stationary device</th><th>Wearable EMS sleeve</th><th>Pneumatic soft exoskeleton</th></tr></thead>
+<tbody>
+<tr><td>Comfort</td><td>5</td><td class="pick">0</td><td>−1</td><td>−1</td></tr>
+<tr><td>Safety</td><td>5</td><td class="pick">0</td><td>−1</td><td>−1</td></tr>
+<tr><td>Adaptability</td><td>4</td><td class="pick">+2</td><td>+1</td><td>+1</td></tr>
+<tr><td>Feedback quality</td><td>4</td><td class="pick">+1</td><td>0</td><td>0</td></tr>
+<tr><td>Ease of use</td><td>4</td><td class="pick">+1</td><td>+2</td><td>+1</td></tr>
+<tr><td>Cost</td><td>3</td><td class="pick">+1</td><td>+1</td><td>+2</td></tr>
+<tr><td>Feasibility</td><td>3</td><td class="pick">+1</td><td>−1</td><td>0</td></tr>
+<tr><td>Power efficiency</td><td>3</td><td class="pick">−1</td><td>−1</td><td>−2</td></tr>
+<tr><td>Reliability</td><td>3</td><td class="pick">−1</td><td>−2</td><td>−2</td></tr>
+<tr><td>Aesthetic</td><td>2</td><td class="pick">−1</td><td>+2</td><td>−1</td></tr>
+</tbody>
+<tfoot><tr><td>Weighted total</td><td></td><td class="pick">+14</td><td>−3</td><td>−10</td></tr></tfoot>
+</table>
+</div>
+<p class="note">Scores are relative to conventional rehab as the baseline (0).</p>
+<div>
+<h4>Choosing the drive</h4>
+<p>Once the motorized device won, it still needed a drive. We talked the options through as a team rather than scoring them in a second Pugh chart:</p>
+<ul class="did" style="margin-top:8px">
+<li><strong>Motor at the elbow,</strong> turning a rigid arm piece strapped along the forearm. With no mechanical advantage, the motor has to supply the full elbow torque and lift the arm piece too, so it has to be much bigger than a motor winding a cable onto a small spool. The only materials we could prototype that arm piece in quickly were wood and 3D-printed plastic, which would be stiff and heavy against the patient’s arm.</li>
+<li><strong>Geared lever linkage or rack and pinion:</strong> both looked expensive and hard to fabricate on our budget.</li>
+<li><strong>Lead screw:</strong> this one got the least research. I’d read that most lead screw kits come with stepper motors, which are built to hold positions rather than control torque, so we set it aside. Looking back, we could have sourced a lead screw on its own, online, from a hardware store, or from an old 3D printer, and made a coupling to drive it with a brushless motor.</li>
+<li><strong>Motor winding a cable</strong> (our pick): the motor stays off the arm, and a small spool pulling on a cuff far out on the forearm gives a large mechanical advantage without gears.</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig3">
 <img alt="Three concept sketches: a wearable electrical-stimulation sleeve, a pneumatic soft exoskeleton around the elbow, and a stationary device on a stand" loading="lazy" src="img/gracilift-concepts.jpg"/>
 <figcaption>FIG. 3 · The three concepts we scored: EMS sleeve, pneumatic exoskeleton, stationary device</figcaption>
-</figure><figure class="photo" id="gracilift-fig4">
-<img alt="Close-up of the SolidWorks model: electronics bay with motor and winding axle in line, curved arm holder, cables to the wrist cuff, and touchscreen" loading="lazy" src="img/gracilift-cad-closeup.jpg"/>
-<figcaption>FIG. 4 · Motor and winding axle in line inside the electronics bay</figcaption>
-</figure><figure class="photo" id="gracilift-fig5">
+</figure>
+<div>
+<h4>Specs and part selection</h4>
+<p>The team set target and worst-case specs before choosing parts: elbow range of motion of 0–130° (20–110° at worst), power draw under 60 W, control latency under 80 ms, and cable strength above 250 N. Our linkage analysis put peak cable tension at about 23 N through the curl, so 250 N left a wide safety factor.</p>
+<p style="margin-top:10px">The cables run through channels in the arm holder, which sits between the arm and the torso, so a thicker cable means thicker channels and more bulk under the armpit. Strength wasn't the constraint, since almost any cord clears 23 N. We capped the diameter at 3 mm and used a 2 mm Dyneema-core cord, about 2,200 N breaking strength at under a dollar a meter.</p>
+<p style="margin-top:10px">At the preliminary design review (PDR) we presented a CubeMars AK45-36. We had picked it on its torque curve, and our working torque of about 0.32 N·m was well inside its range. What we hadn’t checked was where that torque fell on its efficiency curve. Our range used only a small slice of what the motor could put out, and at that end it ran near 20% efficiency, which put the motor alone at about 78 W against our 60 W limit. Our professor flagged that low efficiency at the review, so we went back to the motor search and chose the AK40-10, which has a smaller torque range that still covers ours. This time we checked that our range sat in the efficient part of the curve: about 75%, or about 21 W.</p>
+<p style="margin-top:10px">Before we ordered the display and the EMG hardware I checked both against the ESP32 for power draw and communication protocol. For the display I also looked for open-source firmware with real documentation behind it, because the teammates writing the interface hadn’t used one before and would need examples to copy from. Alongside that we tracked vendors and lead times against a $500 budget that later grew to $750, and decided part by part what was cheaper to make than to buy, which is how we ended up with a laser-cut plywood chassis and <a class="xref" href="#gracilift-fig4">an axle turned from scrap aluminum</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- MECHANICAL -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">Mechanical design and build</h4></div>
+<div class="process-grid">
+<div class="col">
+<div>
+<h4>CAD that other people could build from</h4>
+<p>I built the assembly to scale from real constraints: the arm holder from average upper-arm and forearm dimensions, and the electronics bay around the actual power supply, motor, and winding axle. Motor and pulley models came from the manufacturers. As other subsystems changed, I updated the master assembly and walked teammates through what had moved, and what still needed work, before handing files off for laser cutting and printing. The pulley slots in the arm holder, for example, were only sized for the visual model, so I flagged that the pulley’s fastening and contact surfaces needed more thought before fabrication. The teammate printing it kept the slots as drawn, and the pulleys fit.</p>
+</div>
+<div>
+<h4>A design call: motor in line with the axle</h4>
+<p>To keep the electronics bay narrow, our first layout stood the motor at 90° to the winding axle, with a bevel gear pair to turn the motion. That meant sourcing or making gears that would mount to this motor and survive repeated calibration and testing. If a printed gear broke mid-test, the device would be down until we made a new one. Thus, <a class="xref" href="#gracilift-fig6">we moved the motor in line with the axle</a> and coupled them directly. It cost us a wider bay, which made the device a little less comfortable, but it removed a part we couldn’t afford to have fail and cut both cost and complexity.</p>
+</div>
+<div>
+<h4>Materials chosen for speed</h4>
+<p>The chassis is laser-cut plywood, <a class="xref" href="#gracilift-fig5">the arm holder is 3D printed</a>, and the winding axle moved from a print to aluminum, turned by a teammate from machine-shop scrap, once the plastic versions weren’t holding up. I helped iterate and print the axle versions for fit, and printed parts on my own printer when the shared ones were backed up. We left the back of the bay open on purpose so we could reach the motor and wiring during testing.</p>
+</div>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig4">
 <img alt="Left: the laser-cut plywood chassis. Right: the machined aluminum winding axle held next to the motor mount" loading="lazy" src="img/gracilift-build-chassis-axle.jpg"/>
-<figcaption>FIG. 5 · Laser-cut chassis, and the aluminum winding axle with its motor coupling</figcaption>
-</figure><figure class="photo" id="gracilift-fig6">
+<figcaption>FIG. 4 · Laser-cut chassis, and the aluminum winding axle with its motor coupling</figcaption>
+</figure>
+<figure class="photo" id="gracilift-fig5">
 <img alt="The assembled arm holder: white 3D-printed curved holder with a strap, mounted on the plywood chassis with the touchscreen behind it" loading="lazy" src="img/gracilift-arm-holder.jpg"/>
-<figcaption>FIG. 6 · Printed arm holder mounted to the chassis, with cable pass-throughs at the top</figcaption>
-</figure><figure class="photo" id="gracilift-fig7">
+<figcaption>FIG. 5 · Printed arm holder mounted to the chassis, with cable pass-throughs at the top</figcaption>
+</figure>
+</div>
+</div>
+<figure class="photo wide" id="gracilift-fig6">
+<img alt="Two SolidWorks models side by side at the same scale. Before: the motor stands upright under the winding axle with a bevel gear pair between them, shown with the front wall cut away, in a short electronics bay. After: the motor sits at the end of the axle and drives it directly, in a wider bay." loading="lazy" src="img/gracilift-layout-before-after.jpg"/>
+<figcaption>FIG. 6 · First layout and final layout, at the same scale. The first stood the motor at 90° to the winding axle and turned the drive through a bevel gear pair (front wall cut away; the motor shown is the AK45-36 we started with). The final couples the AK40-10 straight to the axle, at the cost of a wider bay.</figcaption>
+</figure>
+</div>
+<!-- MCM -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">De-risking before the motor arrived</h4></div>
+<div class="process-grid">
+<div class="col">
+<p>Our process required us to identify the riskiest module and de-risk it early. For us that was the motor and winding mechanism: nobody on the team had run a motor like this, and everything else depended on it. The question we set was: “Can the motor be controlled so that a patient is safely taken through their range of motion?” We designed one test for each half of that question.</p>
+<p>The real actuator hadn't arrived and the review was close, so I built a stand-in from what I had on hand: hobby gearmotors and a microcontroller from earlier projects, a motor-and-encoder fixture I had designed for a previous build, and a small load cell I bought myself to stay on schedule. <a class="xref" href="#gracilift-fig7">Clamped in a vise</a>, it ran the two tests:</p>
+<ol class="log">
+<li><span class="step">Test 1 · “Safely”</span><br/>A control loop read cable tension from the load cell and reeled in whenever it felt slack, since slack is what lets an arm drop.</li>
+<li><span class="step">Test 2 · “Through their range of motion”</span><br/>The motor wound a string to commanded distances against a yardstick, standing in for moving an arm to a target angle.</li>
+</ol>
+<p>Both tests worked and we made the deadline, which I was glad about at the time. But almost none of it carried over to the real motor. The real actuator had a different gear ratio, a different communication protocol, sensed torque internally instead of through a load cell, and ran from Python instead of Arduino. If I had waited for the real part, or borrowed one that at least spoke CAN, the same week of work would have carried straight into the prototype.</p>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig7">
 <img alt="Three photos of the proof-of-concept rig: a printed motor and encoder fixture clamped in a vise, a string with a ring hanging beside a yardstick, and a weighted bag hanging from the string for the tension test" loading="lazy" src="img/gracilift-mcm-rig.jpg"/>
 <figcaption>FIG. 7 · Proof-of-concept rig: motor fixture in a vise, position test against a yardstick, tension test with a hanging load</figcaption>
-</figure><figure class="photo" id="gracilift-fig8">
+</figure>
+</div>
+</div>
+</div>
+<!-- BRING-UP -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">Motor bring-up</h4></div>
+<div class="process-grid">
+<div class="col">
+<p>Getting the real actuator to turn at all was the hardest technical stretch of the project. It was a chain of separate problems, and each fix exposed the next one:</p>
+<ol class="log">
+<li><span class="step">Power · 0 V at the output</span><br/>I wired a stripped power cord into the 24 V supply’s input terminals, and when I plugged it in, the supply’s LED stayed off and its output read 0 V. Its input-voltage switch was set for the wrong mains voltage. After flipping it, I ran the output through an inline 10 A fuse to the motor connector and measured 24.4 V there with a multimeter before plugging the motor in. The motor is rated at 2.7 A with a 7.3 A peak, and a 7.5 A fuse would have left almost no margin for a current spike at startup.</li>
+<li><span class="step">Mode · motor only listens on UART</span><br/>We needed the motor's CAN-based MIT mode for torque control, but out of the box it only responded over UART. The manufacturer's configuration software also runs only over UART, even though it shows an MIT-mode screen, and the documentation didn't explain how to get from one to the other.</li>
+<li><span class="step">Help · asking the people who had done it</span><br/>Another capstone team using the same motor family lent us a UART adapter and walked me through how they flashed theirs, and a graduate student in UCLA's RoMeLa robotics lab gave us power cables and connectors. With that, we flashed the right firmware over UART using the manufacturer's UpperComputerV2 software, and I moved the motor over to CAN, checking the traffic with cangaroo through a USB-CAN adapter.</li>
+<li><span class="step">PC · Python can't see the CAN adapter</span><br/>The USB-CAN adapter needed a different USB driver than the one Windows installed, and Python's USB library couldn't find its backend. I fixed both and confirmed the adapter opened from a script.</li>
+<li><span class="step">CAN · link up, no replies</span><br/>Frames went out and nothing came back. I tried 500 kbit/s and 1 Mbit/s with no change, then enabled the adapter's 120 Ω termination, and the motor started replying.</li>
+</ol>
+<p>I wrote each of these into a setup guide and troubleshooting log as I went, with the exact steps and error messages. Someone setting up a new laptop still had to go through the same steps, like the driver fix and the Python package installs, but not the trial and error of figuring each one out. One teammate used it to get the motor running on his own laptop and write the first control script while I worked on other parts of the build.</p>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig8">
 <img alt="Inside the prototype's open electronics bay: brushless motor driving an aluminum winding axle with cable wrapped on it, the 24 V power supply below, and an ESP32 on a breadboard" loading="lazy" src="img/gracilift-electronics-bay.jpg"/>
-<figcaption>FIG. 8 · Inside the prototype: motor, winding axle, and 24 V supply</figcaption>
-</figure><figure class="photo" id="gracilift-fig9">
+<figcaption>FIG. 8 · Inside the prototype: motor, winding axle, and 24 V supply, with the EMG circuit and its ESP32 on the breadboard at right</figcaption>
+</figure>
+<p class="note">Hardware: CubeMars AK40-10 brushless actuator with a built-in 10:1 gearbox and encoder, run in MIT mode over CAN through a USB-CAN adapter, with a 24 V Mean Well supply.</p>
+</div>
+</div>
+</div>
+<!-- TUNING -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">Tuning the assistance</h4></div>
+<div class="process-grid">
+<div class="col">
+<p><strong>Calibration comes first.</strong> Every patient's range of motion is different, so the device measures it before any reps. A teammate and I worked out the routine together, and he wrote the first version, where the patient moved the arm to each end of its range and confirmed each position with a key press. I then rewrote it so the motor finds the top of the range itself by sensing torque. The final version has three steps:</p>
+<ol class="log">
+<li><span class="step">Step 1 · Bring the arm up</span><br/>With the motor disabled, the patient uses their healthy arm to bring the weak arm up to full flexion and presses continue.</li>
+<li><span class="step">Step 2 · Find the top by sensing torque</span><br/>The motor reels in under a gentle torque ramp while the patient holds the arm in place with their healthy hand. Once the cable is tight against the arm, measured torque crosses 0.2 N·m, and that position becomes the top of the range. The motor can’t tell how much slack is in the cable when the patient straps in, so it can’t work out the top position from its own angle. Reeling in until it feels resistance finds it directly.</li>
+<li><span class="step">Step 3 · Record the bottom</span><br/>The motor is commanded zero torque and zero damping so it spins freely. The patient lowers the arm to full extension, using gravity, their other arm, or both, while the angle tracks live on screen, and presses continue to record it.</li>
+</ol>
+<p>Calibration ends with the arm at extension, so every rep starts with a lift.</p>
+<p>In MIT mode the motor's own driver closes a fast loop around one equation, and the Python script chooses its terms 100 times a second:</p>
+<p class="eq">torque = t_ff + kp·(p_des − p) + kd·(v_des − v)</p>
+<p>I used the feedforward torque <span class="mono">t_ff</span> as the assistance, and the damping gain <span class="mono">kd</span> as a speed brake, with position stiffness <span class="mono">kp</span> left at zero so the device helps the arm instead of forcing it along a path. A teammate wrote the first control script, with four fixed assistance levels, which let us see the extremes before filling in the range between them. I built the assist behavior on top of it, one problem at a time:</p>
+<ol class="log">
+<li><span class="step">Torque ceiling</span><br/>The assist range we designed for runs from 0 to 2.0 N·m, so commanded torque is clamped to 2.0 N·m on every loop. That way a bug or a bad setting can't send more than that to the patient's arm.</li>
+<li><span class="step">Continuous assistance</span><br/>The first script had four fixed levels 0.5 N·m apart, too big a jump to step a patient down gradually as they get stronger. I replaced them with one value adjustable in 0.1 N·m steps, even mid-rep, which gives 20 levels between 0 and 2.0 N·m.</li>
+<li><span class="step">Zero wasn’t zero</span><br/>At zero assistance the motor still slowly fed out cable, and when I grabbed the axle it fought me, harder the faster I moved it. The speed target inherited from the first script was 1 rad/s, so with assistance clamped to zero the damping term was still driving the motor, and in our build that was the unwinding direction. Setting the speed target to zero turned the term into a pure brake that resists motion either way. I raised the damping in the same change, and that also stopped a runaway at high assistance.</li>
+<li><span class="step">Live tuning keys</span><br/>I added keys to change damping and the other settings while the arm was moving, so each change could be felt on the spot instead of by stopping and rerunning the script.</li>
+<li><span class="step">Finding the edge, then a hard limit</span><br/>Damping resists every movement, the patient’s included, so less damping feels freer. I used the live keys to sweep it down and find the lowest value that still felt smooth. Below about 0.3 the motor buzzed and went unstable, and near zero it reeled in violently. With an arm strapped in, one bad setting like that could yank it. So damping has a floor of 0.3, and above 8 rad/s a limiter applies heavy damping that no setting can override. Since normal motion runs between 1.5 and 3.5 rad/s, the 8 rad/s limit is only there for runaways.</li>
+<li><span class="step">Gain scheduling</span><br/>A patient on high assistance is weaker and needs slower, more controlled motion. Damping now scales with the assistance level, from 0.3 at the bottom of the range to 0.4 at the top, instead of being set by hand.</li>
+<li><span class="step">Splitting the lowering phase out</span><br/>On the way down the arm has gravity behind it, so the job is a controlled descent rather than a push. It runs on its own speed, damping and torque settings, separate from the assist level driving the lift.</li>
+<li><span class="step">No lift at the lowest levels</span><br/>Gain scheduling brought back a version of the zero-assistance problem. The speed target now varied with assistance, and at the low end it was 3 rad/s, enough to help lift the arm even at minimum assistance. I set it to zero across the whole assist range, so at the lowest levels the patient’s own muscle has to do the lifting. The trade-off was slower motion at low assistance.</li>
+<li><span class="step">Chase mode</span><br/>A stronger patient on low assistance can lift faster than the motor winds in, leaving slack in the cable. If the arm then dropped, nothing would catch it until the cable went tight again, and that drop could hurt the healing tissue. When measured torque falls near zero during a lift for more than 0.15 s, the motor briefly winds faster to take up the slack, then goes back to normal assistance once tension returns. I tuned the take-up speed by feel: 1.5 rad/s was too slow to keep up, 3.0 surged, and 2.0 was the compromise.</li>
+</ol>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig9">
 <img alt="Screenshot of the Python control interface showing the assist level at 1.00 N·m, the rep counter, and live readouts of damping, position, velocity, and torque" loading="lazy" src="img/gracilift-control-ui.jpg"/>
 <figcaption>FIG. 9 · Control interface: assistance level, rep count, and live motor readouts</figcaption>
-</figure><figure class="photo" id="gracilift-fig10">
+</figure>
+<div>
+<h4>What's still open</h4>
+<ul class="did">
+<li>At low assistance, normal cable torque sits close to the slack threshold, so detection isn't perfect. The fix I'd make is a short arm-weight calibration that sets the threshold per patient.</li>
+<li>Lowering has its own speed, damping and torque controls, but they are set by hand rather than scheduled against the assistance level the way the lifting phase is.</li>
+<li>Assistance doesn't yet change with elbow angle, though the effort of a curl does.</li>
+<li>Steps of 0.1 N·m are still coarse at the low end. I'd aim for about 0.02.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- VALIDATION -->
+<div class="sec">
+<div class="section-head"><h4 class="ph">Validation</h4></div>
+<div class="process-grid">
+<div class="col">
+<p>For the experimental design review, our question was whether torque assistance from the device reduces the muscular effort needed to complete a full curl. Five participants each did 10 full-range curls with a small weight at a guided tempo, at no assistance, medium, and maximum, with rest between sets. We recorded bicep EMG throughout and compared the RMS signal across levels.</p>
+<p><a class="xref" href="#gracilift-fig10">Average muscle activity fell</a> from 878 µV with no assistance to 429 µV at medium and 257 µV at maximum, which is 51% and 29% of each person's baseline on average. Every participant showed the same ordering, and a Friedman test gave p = 0.0067.</p>
+<p class="note">The five EMG participants were our own team, all with healthy arms, so the study shows the device lowers muscle effort as designed, not that it helps patients. Testing with patients would be the next step.</p>
+</div>
+<div class="col">
+<figure class="photo" id="gracilift-fig10">
 <img alt="Bar chart of average RMS EMG by assistance level for five participants: 878 microvolts with no assistance, 429 at medium, 257 at maximum" loading="lazy" src="img/gracilift-emg-chart.jpg"/>
 <figcaption>FIG. 10 · Average bicep EMG by assistance level (n = 5)</figcaption>
-</figure></div><p class="note" style="margin:0">Hardware: CubeMars AK40-10 brushless actuator with a built-in 10:1 gearbox and encoder, run in MIT mode over CAN through a USB-CAN adapter, with a 24 V Mean Well supply.</p><p class="note" style="margin:0">The five EMG participants were our own team, all with healthy arms, so the study shows the device lowers muscle effort as designed, not that it helps patients. Testing with patients would be the next step.</p><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div>
-<!-- CONCEPT -->
-
-<!-- MECHANICAL -->
-
-<!-- MCM -->
-
-<!-- BRING-UP -->
-
-<!-- TUNING -->
-
-<!-- VALIDATION -->
-
+</figure>
+</div>
+</div>
+</div>
 <!-- LESSONS -->
-
+<div class="sec">
+<div class="section-head"><h4 class="ph">Leading the team, and what I'd change</h4></div>
+<div class="process-grid">
+<div class="col">
+<div>
+<h4>Keeping the team moving</h4>
+<p>Experience and availability varied a lot across the five team members, roles shifted in the first week, and a change in one subsystem kept rippling into the others. On a class team there is no way to make anyone show up, so most of my effort went into making the work easier to pick up and moving it to whoever could take it.</p>
+<p style="margin-top:10px">I re-assigned tasks to match what each person was good at and when they were around. When the teammate first assigned to the motor had limited availability, I gave him jobs that didn’t depend on anyone else, machining the aluminum winding axle and then designing the screen mount, and took the motor bring-up myself. I wrote documentation up front, set up hardware and wiring for teammates, made labeled ESP32 pinout diagrams for the two building the EMG and the display, and brought three identical microcontrollers of my own so people could work on separate subsystems at the same time.</p>
+<p style="margin-top:10px">When deadlines slipped I picked the work up: the power system, soldering for the MCM demo, and printing parts overnight on my own printer.</p>
+</div>
+<div>
+<h4>The stand</h4>
+<p>The weakest point of the final prototype was where the stand met the electronics bay, and most of that traces back to how I handed it off.</p>
+<p style="margin-top:10px">The layout of the whole device came from the assembly I built. A teammate owned the stand, and for the visual model I suggested <a class="xref" href="#gracilift-fig11">a pivoting bracket between the back of the electronics bay and the top of the stand</a>, like the pin-and-hole adjustment on a bench press: tilt the bay and arm holder together and pin them wherever the holes line up. When it came to procurement he went with a telescoping, camera-style stand instead. When I handed the assembly off I told him to keep the mounting interfaces in mind, where the stand would attach and how it would carry everything above it, and then trusted him to work that out.</p>
+<p style="margin-top:10px">What came back was a mount straight up through the bottom of the plywood on the stand’s ¼" thread. I was juggling a lot at the time and agreed to try it. Under repeated loading, the thread stripped out of the thin laser-cut plywood. I printed three to five rescue attempts, discs of different diameters and thicknesses meant to sit around the bolt and the camera mount and give the bay a wider surface to rest on, but our screws were too short to fit a spacer between the stand’s base and the bay above it.</p>
+<p style="margin-top:10px">I told him to think about the mounting, but I never wrote down what the stand had to hold or what a mount would need to look like to be acceptable. So when it came back as a bolt through the plywood, there was nothing to check it against. Writing the load and the mounting interface down would have taken about ten minutes.</p>
+</div>
+</div>
+<div class="col">
+<div>
+<h4>What the device needs next</h4>
+<p>These are the changes I’d make to move the prototype toward a device a patient could use at home:</p>
+<ul class="did" style="margin-top:8px">
+<li><strong>A stronger stand mount:</strong> source the parts for the original pivoting bracket and build it out, or at least use a mounting plate with threaded inserts or through-bolts instead of a single thread in thin plywood.</li>
+<li><strong>Everything built into the device:</strong> all of the electronics housed inside the bay, so a patient only has to plug the device into the wall. A first step would be moving the supply, boards, and wiring inside with cleaner routing. Further along, the processing could be consolidated onto a custom PCB instead of separate microcontrollers and a laptop.</li>
+<li><strong>A better interface:</strong> assistance set on the device’s own touchscreen instead of the <a class="xref" href="#gracilift-fig9">laptop GUI</a>, therapy sessions tailored to each patient, simpler feedback than a raw EMG trace, and saved sessions so patients can track their progress.</li>
+<li><strong>Padding on the arm cuff.</strong> We bought it but never installed it.</li>
+<li><strong>A narrower bay,</strong> with a reliable way to bring back the 90° drive layout.</li>
+<li><strong>Cost and manufacturability.</strong> A version meant for sale would need almost every part reconsidered for cost, sourcing, and manufacturing.</li>
+</ul>
+</div>
+<div>
+<h4>What I took from it</h4>
+<p>Before this project I had never brought up a brushless motor over CAN, specced a power system, or tuned a controller by feel. On the leading side, matching tasks to what each person could actually take on got more done than pushing on attendance.</p>
+</div>
+</div>
+</div>
+<figure class="photo wide" id="gracilift-fig11">
+<img alt="Two SolidWorks views of the original stand concept. Left: side view with the electronics bay and arm holder tilted on a curved bracket with a row of pin holes, above a telescoping pole. Right: transparent isometric view showing the curved pin-and-hole bracket behind the bay." loading="lazy" src="img/gracilift-bracket-concept.jpg"/>
+<figcaption>FIG. 11 · The original stand concept: the bay and arm holder tilt on a curved pin-and-hole bracket to set the arm angle. These models were for visuals and presentations. The sliding piece inside the bracket was a teammate's part I added to the assembly, and it was never sized to fit its slot, so this shows the idea, not a finished design.</figcaption>
+</figure>
+</div>
 </article>
 <!-- FEEDING ARM -->
 <article aria-labelledby="f-h" class="sheet detail" hidden="" id="feeding-arm">
@@ -591,31 +871,109 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 <div class="dwg"><span class="label">Sheet 2 of 6</span><br/><span class="mono">Course project</span></div>
 </div>
-
-
-<div class="lean-body"><div aria-label="Key figures" class="dims">
+<div class="sheet-body">
+<div class="col">
+<div>
+<h4>The goal</h4>
+<p>The course final project could be one of three set options or a proposal of our own. I wanted to get closer to robotics, so I proposed a robotics project, and with input from my TA and the professor it became an assistive feeding arm, which fit the course’s bioengineering focus.</p>
+<p style="margin-top:10px">The goal I set was two motor-driven joints moving a spoon across a table, calibrated to a known reference frame and steered to typed coordinates with inverse kinematics. It meant working with hardware I had never used before (DC gearmotors, H-bridge drivers, and magnetic encoders), and I designed, built, and programmed it on my own.</p>
+</div>
+<div>
+<h4>Scoping it to two joints</h4>
+<p>I started by <a class="xref" href="#feeding-arm-fig1">sketching how many joints feeding takes</a>. Four motors would get close to real feeding motion, which was too much for a course project, so I cut it to a two-joint proof of concept. My TA suggested laying both links out flat so they swing over the table, and the test would be whether the spoon could hit points on a grid, not only sweep through an arc.</p>
+</div>
+<div>
+<h4>What I built</h4>
+<ul class="did">
+<li><a class="xref" href="#feeding-arm-fig2">Designed and 3D-printed the base fixture</a>, links, hex axle couplers, and magnet holders in SolidWorks, holding the roughly 1 mm magnet-to-encoder gap the sensor needs.</li>
+<li>Wired a Raspberry Pi Pico 2, an L298N H-bridge, two gearmotors, a 9.6 V battery through a buck converter, and two MT6701 magnetic encoders on separate I2C buses.</li>
+<li><a class="xref" href="#feeding-arm-fig4">Wrote a calibration routine</a>: put the motor in coast, align the link by hand, and capture the encoder offset to set my own zero. The encoder reads the magnet’s absolute angle, so without this, wherever the magnet happened to be clamped would have set the arm’s zero.</li>
+<li>Wrote closed-loop move-to-angle control with a tolerance band and a settle count to cut jitter, refactored so one set of functions runs both joints.</li>
+<li>Got both joints calibrating and driving to commanded angles, with the first joint repeatable to within about 5 to 10°.</li>
+</ul>
+</div>
+<div>
+<h4>Debugging, problem by problem</h4>
+<ul class="did">
+<li><strong>Encoder silent on I2C.</strong> Scanned the bus and checked the datasheet: the sensor needed <a class="xref" href="#feeding-arm-fig7">5.1 kΩ pull-up resistors</a> on SDA and SCL.</li>
+<li><strong>Arm took the long way around.</strong> The encoder reading jumps between 0° and 360°, so I wrapped angles into −180° to 180° before computing error.</li>
+<li><strong>Wobbly positioning.</strong> Tuned supply voltage (5.8 V), PWM duty, and PWM frequency. 1 kHz stalled the motor; 100 Hz worked.</li>
+<li><strong>Second motor wouldn't coast.</strong> After an hour of checking wiring, I clamped a lever arm on the shaft and it turned. The motor was fine; it just had more internal friction than the first.</li>
+<li><strong>Second joint went to the wrong angle.</strong> Traced it to the encoder magnet being mounted upside down, which flips the sign, and corrected it in code. It still overshot its targets a little after that.</li>
+<li><strong>Second encoder needed its own I2C bus.</strong> Rewrote every function to take the bus as a parameter instead of hard-coding it.</li>
+<li><strong>First joint reversed during the demo recording.</strong> After the changes for the second joint, the first one started vibrating and driving to the wrong position. I reversed its drive direction in code, and the demo ran.</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<figure class="photo" id="feeding-arm-fig1">
+<img alt="Three hand sketches of a robot arm over a table: a two-joint version with a note that four motors may be too complex, a four-joint version noted as almost functional feeding, and a version over a grid with a note to verify the spoon can touch grid coordinates" loading="lazy" src="img/feeding-arm-concepts.jpg"/>
+<figcaption>FIG. 1 · Early sketches: a two-joint proof of concept, the four joints real feeding would take, and a grid to check where the spoon lands</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-fig2">
+<img alt="SolidWorks model of the arm: printed base fixture holding the first motor, with a long truss-style link reaching out to the second joint" loading="lazy" src="img/feeding-arm-cad.jpg"/>
+<figcaption>FIG. 2 · SolidWorks model: base fixture and first link</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-fig3">
+<img alt="The full setup on a desk: the 3D-printed arm and gearmotors wired to the breadboard with the Pico 2, the motor driver, and the battery pack, connected to a laptop" loading="lazy" src="img/feeding-arm-full-setup.jpg"/>
+<figcaption>FIG. 3 · Full setup: arm, Pico 2, motor driver, and battery, all connected</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-fig4">
+<img alt="The built arm on a desk: blue and black 3D-printed fixture, yellow gearmotor, and a breadboard with the Pico 2 and motor driver" loading="lazy" src="img/feeding-arm-built.jpg"/>
+<figcaption>FIG. 4 · Close-up of the base fixture and wiring during calibration testing</figcaption>
+</figure>
+<div aria-label="Key figures" class="dims">
 <div><span class="n">Solo</span><span class="k">design, build, code</span></div>
 <div><span class="n">2 joints</span><span class="k">closed-loop control</span></div>
 <div><span class="n">~1 mm</span><span class="k">magnet-to-encoder gap</span></div>
 <div><span class="n">±5–10°</span><span class="k">joint 1 repeatability</span></div>
-<div><span class="n">~2 weeks</span><span class="k">project timeline</span></div>
 <div><span class="n">2 encoders</span><span class="k">on separate I2C buses</span></div>
-</div><div class="gallery"><figure class="photo" id="feeding-arm-fig1">
-<img alt="SolidWorks model of the arm: printed base fixture holding the first motor, with a long truss-style link reaching out to the second joint" loading="lazy" src="img/feeding-arm-cad.jpg"/>
-<figcaption>FIG. 1 · SolidWorks model: base fixture and first link</figcaption>
-</figure><figure class="photo" id="feeding-arm-fig2">
-<img alt="The full setup on a desk: the 3D-printed arm and gearmotors wired to the breadboard with the Pico 2, the motor driver, and the battery pack, connected to a laptop" loading="lazy" src="img/feeding-arm-full-setup.jpg"/>
-<figcaption>FIG. 2 · Full setup: arm, Pico 2, motor driver, and battery, all connected</figcaption>
-</figure><figure class="photo" id="feeding-arm-fig3">
-<img alt="The built arm on a desk: blue and black 3D-printed fixture, yellow gearmotor, and a breadboard with the Pico 2 and motor driver" loading="lazy" src="img/feeding-arm-built.jpg"/>
-<figcaption>FIG. 3 · Close-up of the base fixture and wiring during calibration testing</figcaption>
-</figure><figure class="photo" id="feeding-arm-fig4">
+</div>
+<p class="note">Hardware: Raspberry Pi Pico 2, L298N H-bridge, TT gearmotors, MT6701 magnetic encoders (I2C), LM2596 buck converter, 9.6 V NiMH pack. Firmware written in the Arduino IDE.</p>
+</div>
+</div>
+<div class="process">
+<div class="section-head"><h4 class="ph">Process &amp; lessons</h4></div>
+<div class="process-grid">
+<div class="col">
+<div>
+<h4>Iterating on fit</h4>
+<p>Encoder accuracy depends on the magnet sitting centered and about 1 mm above the sensor, so most of the mechanical work was tolerance work: <a class="xref" href="#feeding-arm-fig5">several versions of the base fixture</a>, plus <a class="xref" href="#feeding-arm-fig6">couplers and magnet holders</a> to get the gap right.</p>
+<p style="margin-top:10px">I put the same hex coupler on every motor shaft, so anything that attached to a shaft, a link or a magnet holder, only had to fit the hex. The first link is a cut-out truss to keep its mass down, and the final base fixture has an angled cutout for a support arm that would sweep under the first link and take some of its weight off the motor shaft.</p>
+</div>
+<div>
+<h4>How far it got</h4>
+<p>Both joints ended up calibrated and moving to commanded angles under closed-loop control, with the first joint repeatable to within about 5 to 10°. The inverse kinematics I’d set as my goal would have been the next stage: sending a target coordinate over serial, solving the joint angles in Processing, and checking where the spoon lands against a grid. Getting the hardware working took the time I had.</p>
+</div>
+<div>
+<h4>What I'd do differently</h4>
+<ul class="did">
+<li>Solder and test every component at the start, not one motor and one encoder at a time.</li>
+<li>Log each issue and its fix as I go, instead of reconstructing it afterward.</li>
+<li>Record how the motor behaved at each voltage, PWM, and frequency setting, instead of tuning by trial and error.</li>
+<li>Replace on/off-style control with real PID and ramped PWM.</li>
+<li>Use motors with more consistent friction, or steppers or servos, for repeatable positioning.</li>
+<li>Write the code modular from the first version, so adding a second joint is a parameter, not a rewrite.</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<figure class="photo" id="feeding-arm-fig5">
 <img alt="3D-printed base fixture iterations in blue and black, laid out side by side" loading="lazy" src="img/feeding-arm-fixture-iterations.jpg"/>
-<figcaption>FIG. 4 · Base fixture iterations</figcaption>
-</figure><figure class="photo" id="feeding-arm-fig5">
+<figcaption>FIG. 5 · Base fixture iterations</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-fig6">
+<img alt="Printed parts on a table: five black hex-socket couplers with arms of different lengths, and a row of small hex couplers and magnet holders, one in blue" loading="lazy" src="img/feeding-arm-couplers.jpg"/>
+<figcaption>FIG. 6 · Hex couplers and magnet holders. The blue holder was the first version.</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-fig7">
 <img alt="Circuit diagram: Pico 2 connected to two MT6701 encoders with pull-up resistors, an L298N driver for two DC motors, and a buck converter from the battery" loading="lazy" src="img/feeding-arm-circuit.jpg"/>
-<figcaption>FIG. 5 · Circuit: Pico 2, encoders with pull-ups, H-bridge, buck converter</figcaption>
-</figure></div><p class="note" style="margin:0">Hardware: Raspberry Pi Pico 2, L298N H-bridge, TT gearmotors, MT6701 magnetic encoders (I2C), LM2596 buck converter, 9.6 V NiMH pack. Firmware written in the Arduino IDE.</p><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+<figcaption>FIG. 7 · Circuit: Pico 2, encoders with pull-ups, H-bridge, buck converter</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</article>
 <!-- MATTEL -->
 <article aria-labelledby="m-h" class="sheet detail" hidden="" id="mattel">
 <div class="sheet-head">
@@ -626,12 +984,12 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 3 of 6</span><br/><span class="mono">Internship</span></div>
 </div>
 
-<div class="lean-body"><div aria-label="Key figures" class="dims">
+<div class="sf-dims"><div aria-label="Key figures" class="dims">
 <div><span class="n">6 → 72 in</span><span class="k">test length</span></div>
 <div><span class="n">−50%</span><span class="k">prototype-to-test time</span></div>
 <div><span class="n">2,000+</span><span class="k">controlled trials</span></div>
 <div><span class="n">~12</span><span class="k">cars tested</span></div>
-</div><p class="wip-note">This work is proprietary to Mattel, so there are no photos, CAD, or data here. I'm happy to walk through it in an interview.</p></div></article>
+</div></div><p class="note top-note" style="margin:0">Photos coming soon from parts of the internship that were cleared for sharing, like the Toy Clash competition. My engineering drawings and test work from the internship weren’t cleared, so they won’t appear here.</p></article>
 <div style="display:contents">
 <!-- ROV -->
 <article aria-labelledby="r-h" class="sheet detail" hidden="" id="rov">
@@ -643,12 +1001,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 4 of 6</span><br/><span class="mono">Research team</span></div>
 </div>
 
-<div class="lean-body"><div aria-label="Key figures" class="dims">
-<div><span class="n">150 m</span><span class="k">planned dive depth</span></div>
-<div><span class="n">~10 psi</span><span class="k">held 10+ min to pass</span></div>
-<div><span class="n">&lt; 1 psi</span><span class="k">allowed pressure drop</span></div>
-<div><span class="n">~12</span><span class="k">cable penetrations at the rear</span></div>
-</div><p class="wip-note">Photos coming soon. Full write-up, with design rationale and process, in progress.</p></div></article>
+<div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The system</h4><ul class="did"><li>A remotely operated vehicle for collecting coral and water samples at 100 to 150 m.</li><li>The electronics sit in a sealed cylindrical housing, with a clear front dome for the camera and a rear plate where about a dozen cables pass through to the thrusters, lights, and claw.</li><li>A leak at depth would short out the electronics, so the housing had to pass a pressure check before any dive.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Where I worked</h4><ul class="did"><li>Started on the suction and sample-collection subsystem: early concepts and sketches, then a proof-of-concept test with a pump.</li><li>The pump turned out to be the wrong spec for the suction we needed, and the test failed.</li><li>When time and budget cut that subsystem from the scope, I moved to buoyancy and flotation, and procured parts for other subsystems.</li><li>Alongside that: leak testing, wiring, and maintenance on the electronics housing.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Tracking down a recurring leak</h4><ul class="did"><li>The housing kept failing the pressure-hold check: about 10 psi held for 10 minutes or more with under 1 psi of drop.</li><li>The body is solid, so the leak had to be at the front dome seal or at the rear plate with its cable penetrations.</li><li>We re-seated and re-lubricated every O-ring and gasket at the rear first. It still failed.</li><li>I proposed pressurizing the housing from inside and holding the front section underwater to watch for bubbles. There were none, which ruled out the dome and pointed to the rear plate.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Outcome</h4><ul class="did"><li>Two of the project leads sealed the rear penetrations with epoxy.</li><li>I flagged the unresolved leak as a deployment risk, which held the ROV back from its planned 150 m dive.</li><li>The project was paused at the end of the term, before the fix could be tested at depth.</li><li>The bubble test took minutes. We ran it after about a week of re-seating O-rings.</li></ul></div></div></div></article>
 <!-- VERTEFLEX -->
 <article aria-labelledby="v-h" class="sheet detail" hidden="" id="verteflex">
 <div class="sheet-head">
@@ -659,10 +1012,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 6 of 7</span><br/><span class="mono">3rd place, SB3C 2024</span></div>
 </div>
 
-<div class="lean-body"><div aria-label="Key figures" class="dims">
+<div class="sf-dims"><div aria-label="Key figures" class="dims">
 <div><span class="n">3rd</span><span class="k">place, SB3C 2024</span></div>
 <div><span class="n">12</span><span class="k">person team, 4 functions</span></div>
-</div><div class="gallery"><figure class="photo" id="verteflex-fig1">
+</div></div><div class="sf-figs" hidden=""><figure class="photo" id="verteflex-fig1">
 <img alt="Labeled CAD render of the vest outer layer with callouts for battery pack, power bank, PCB, Raspberry Pi, tension straps, thoracic soft robotics, solenoid valve, and air pumps" src="img/vf-assembly-outer.jpg"/>
 <figcaption>FIG. 1 · My assembly model, outer layer, annotated for the team's presentations</figcaption>
 </figure><figure class="photo" id="verteflex-fig2">
@@ -683,7 +1036,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="verteflex-fig7">
 <img alt="A filled silicone mold curing on a bench beside mixing cups, a printed cylinder, and a tub of Ecoflex platinum cure silicone" loading="lazy" src="img/vf-casting-pour.jpg"/>
 <figcaption>FIG. 7 · A pour curing, with the Ecoflex and mixing cups alongside</figcaption>
-</figure></div><p class="note" style="margin:0">Published as VertiFlex in the SB3C 2024 abstract, where I am a listed co-author. Some of our own slides spell it VerteFlex; the abstract is the citable version.</p><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The device</h4><ul class="did"><li>A two-layer vest for chronic lower back pain, built by a 12-person team split into hardware, electrical, software, and project management. I was on hardware.</li><li>Inner compression layer: five flex sensors along the spine and IMUs at T1 and L5.</li><li>Outer layer: the soft robotics, air pumps, solenoid valves, and electronics.</li><li>It nudges the wearer upright instead of bracing the spine rigidly, which can weaken the muscles it supports, and sends posture data to a web app.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Thoracic pouches (my concept)</h4><ul class="did"><li>A lumbar brace alone only pushes forward on the lower back.</li><li>Inflating two pouches on the upper back puts the straps over them in tension and pulls the shoulders back. With the lumbar push, that makes a three-point bend.</li><li>I presented this subsystem at the technical symposium.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Molds and casting</h4><ul class="did"><li>Ran the mold printing and casting for the team’s pouch designs, and edited teammates’ mold files as the designs changed.</li><li>The ribbed cavity geometry, which makes a pouch bend as it fills instead of ballooning, was a teammate’s design. We printed many more molds and inserts than the photos show.</li><li>Suggested iterating wall thickness on the existing bulky pouch, and designed my own thinner pouches, cast hanging with the long side vertical and bonded in a hanging orientation.</li><li>Sealed cured pouches by clipping them to a rod and dipping the open ends in fresh silicone, so the chambers didn’t fill in.</li><li>The final vest used the bulkier pouch because it inflated reliably. I hadn’t settled the thinner pouches’ wall thickness by the deadline.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Assembly model</h4><ul class="did"><li>Built and kept the full assembly CAD current as parts moved and changed, set up for callouts and drawings.</li><li>Rendered it from several angles and in several line styles for the team’s presentations. It was a visual model; nothing in it was simulated.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Other subteams’ work</h4><ul class="did"><li>The project managers handled market sizing and clinical rationale, and the software team built the web app (React, Firebase, Node) and the live posture avatar.</li></ul></div></div></div><p class="note" style="margin:0">Published as VertiFlex in the SB3C 2024 abstract, where I am a listed co-author. Some of our own slides spell it VerteFlex; the abstract is the citable version.</p></article>
 </div>
 <!-- J&J -->
 <article aria-labelledby="ch-h" class="sheet detail" hidden="" id="chair">
@@ -695,7 +1048,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 7 of 9</span><br/><span class="mono">Lathe · mill · CNC</span></div>
 </div>
 
-<div class="lean-body"><div class="gallery"><figure class="photo" id="chair-fig1">
+<div class="sf-figs" hidden=""><figure class="photo" id="chair-fig1">
 <img alt="The finished aluminum chair with a separately turned, drilled and tapped leg lying in front of it" src="img/chair-assembly-leg.jpg"/>
 <figcaption>FIG. 1 · The assembly, with a turned and tapped leg alongside</figcaption>
 </figure><figure class="photo" id="chair-fig2">
@@ -707,18 +1060,18 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="chair-fig4">
 <img alt="The underside of the chair assembly showing how the four legs seat into the base" loading="lazy" src="img/chair-underside.jpg"/>
 <figcaption>FIG. 4 · Underside: four legs screwed into the milled seat</figcaption>
-</figure></div><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The assignment</h4><ul class="did"><li>A scale aluminum chair made three ways: turned on the lathe, milled by hand, and CNC machined.</li><li>Everyone machined their own leg and seat by hand. Groups of four then pooled their legs, built on the best seat, which was mine, and programmed the chair back for the CNC together.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Manual machining</h4><ul class="did"><li>Leg: aluminum dowel cut on the bandsaw, turned to dimension on the lathe with a limit on material removed per pass, then drilled and tapped.</li><li>Seat: vertical mill with an end mill, a center drill, and a drill.</li><li>Some shop dials were worn, so the handle reading and the tool position didn’t always match, and our first setups left a little room for slip.</li><li>My leg scored very high on tolerance and surface finish.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>CNC: chair back in SolidCAM</h4><ul class="did"><li>Set the coordinate system, then a face mill to flatten the stock and bring it to height in rough, rest, and finish passes.</li><li>A quarter-inch end mill for the groove, the holes in it, and the profile that mates to the seat, each in three passes.</li><li>A tool change to the drill for the hole joining back to seat, with a peck cycle to clear chips.</li><li>Drilled after milling: less depth to drill, better chip clearing, and no rough surface to deflect the drill.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>What I’d change</h4><ul class="did"><li>Fewer toolpaths. Each feature had its own rough, rest, and finish sequence with the same end mill. Roughing every feature in one pass and then finishing them together would cut air time for the same result.</li></ul></div></div></div></article>
 <article aria-labelledby="e-h" class="sheet detail" hidden="" id="ecg-emg">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
-<h3 id="e-h">ECG &amp; EMG Front End</h3>
+<h3 id="e-h">ECG &amp; EMG Amplifier Circuit</h3>
 <p class="meta">Biopotential amplifier and acquisition chain · UCLA BIOE 121 (Microcontrollers) · Winter 2026</p>
 </div>
 <div class="dwg"><span class="label">Sheet 8 of 9</span><br/><span class="mono">Course lab</span></div>
 </div>
 
 
-<div class="lean-body"><div class="gallery"><figure class="photo" id="ecg-emg-fig1">
+<div class="sf-figs" hidden=""><figure class="photo" id="ecg-emg-fig1">
 <img alt="A clean green ECG waveform with visible PQRST complexes above a red frequency spectrum" src="img/ecg-trace-spectrum.jpg"/>
 <figcaption>FIG. 1 · Working circuit: ECG above, its spectrum below, 1024 points at 260 Hz</figcaption>
 </figure><figure class="photo" id="ecg-emg-fig2">
@@ -751,7 +1104,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="ecg-emg-fig11">
 <img alt="EMG trace during isometric contraction, dense sustained activity with no lifting or lowering phase" loading="lazy" src="img/ecg-emg-iso.jpg"/>
 <figcaption>FIG. 11 · Isometric, trying to lift a table that was not going to move</figcaption>
-</figure></div><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The circuit</h4><ul class="did"><li>A course lab: a breadboard circuit that pulls a heartbeat out of the microvolt-scale signal on the skin, streams it to a Pico 2, and plots it live with its spectrum.</li><li>Three electrodes into an instrumentation amplifier, a right leg drive feeding common mode back into the body, an integrator holding the amplifier’s reference pin, and protection resistors and capacitors on the inputs.</li><li>The same circuit is behind the EMG sensing in my capstone.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Building and debugging</h4><ul class="did"><li>Used the schematic as the build record: installed components one at a time starting from the right leg drive, checked values, and marked each one off.</li><li>The circuit was correct the whole time. The fault was noise from my laptop being plugged in. Unplugging it brought up the heartbeat.</li><li>Since then I check the supply, grounding, and what else is plugged in before pulling components.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Removing one stage at a time</h4><ul class="did"><li>Right leg drive disconnected: the signal swung rail to rail (0 to 4095), with nothing readable.</li><li>Integrator replaced with a fixed 1.65 V reference: still readable, but the trace drifted up and down and the spectrum shifted toward lower frequencies.</li><li>Protection network bypassed: a deeper S deflection and clearer P peaks than with it, which suggests the network attenuates the P wave.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Choosing the sample rate</h4><ul class="did"><li>EMG (about 20 to 500 Hz) wants about 1 kHz. ECG (about 0.05 to 40 Hz) needs about 80 Hz.</li><li>The display set the rate: four heartbeats across 1024 points works out to 256 Hz, so I ran at 260.</li><li>260 Hz suits ECG but is too low for EMG, so the EMG traces show timing and envelope, not full spectral content.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>EMG on the bicep</h4><ul class="did"><li>Captured zero, mild, medium, and high exertion while lifting, plus an isometric case.</li><li>The lifting and lowering phases separated most clearly at mild and medium loads.</li><li>How fast I contracted seemed to change the amplitude more than the weight did.</li></ul></div></div></div></article>
 <article aria-labelledby="hk-h" class="sheet detail" hidden="" id="hack">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -761,7 +1114,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 9 of 10</span><br/><span class="mono">56-hour build</span></div>
 </div>
 
-<div class="lean-body"><div class="gallery"><figure class="photo" id="hack-fig1">
+<div class="sf-figs" hidden=""><figure class="photo" id="hack-fig1">
 <img alt="The final blue and yellow 3D printed gauntlet with breadboard wiring on top, beside a laser-cut HAcK 2023 sign" src="img/hack-final-sign.jpg"/>
 <figcaption>FIG. 1 · The final gauntlet</figcaption>
 </figure><figure class="photo" id="hack-fig2">
@@ -777,15 +1130,15 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <img alt="CAD model of the final one-piece printed chassis with a cylindrical forearm sleeve and an adjustable handle" loading="lazy" src="img/hack-cad-final.jpg"/>
 <figcaption>FIG. 5 · The day-two chassis in CAD: one printed sleeve and an adjustable handle</figcaption>
 </figure><figure class="photo" id="hack-fig6">
-<img alt="The gauntlet electronics with all jumper wires recolored blue and yellow" loading="lazy" src="img/hack-wiring.jpg"/>
-<figcaption>FIG. 6 · After the short: every wire recolored blue and yellow</figcaption>
+<img alt="The gauntlet electronics, with all jumper wires in blue and yellow" loading="lazy" src="img/hack-wiring.jpg"/>
+<figcaption>FIG. 6 · Wiring in blue and yellow to match the team colors and the gauntlet</figcaption>
 </figure><figure class="photo" id="hack-fig7">
 <img alt="The OLED screen reading temperature, humidity, distance, and gas percentage marked safe" loading="lazy" src="img/hack-oled.jpg"/>
 <figcaption>FIG. 7 · The final OLED readout</figcaption>
 </figure><figure class="photo" id="hack-fig8">
 <img alt="The final gauntlet from above, showing the yellow handle and the wiring on top" loading="lazy" src="img/hack-final-angle.jpg"/>
 <figcaption>FIG. 8 · Final gauntlet from another angle</figcaption>
-</figure></div><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The challenge</h4><ul class="did"><li>HAcK is UCLA Samueli’s 56-hour build competition for incoming transfer students.</li><li>The 2023 scenario: a wearable gauntlet to guide a rescuer through rooms with fire, gas leaks, and people to rescue, with live sensor data on a Mission Control website.</li><li>Rules: provided parts only, an OLED required, a size limit, every print under 12 hours, and nothing assembled before the reveal.</li><li>Three people: a mechanical, an electrical, and a computer science major. I led planning and the mechanical side.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Planning the night before</h4><ul class="did"><li>Priorities: time first, a fully working prototype second, and a simple design.</li><li>Stay on the forearm. Sizing a hand costs time, and wires running over moving joints can break.</li><li>Keep the first chassis off the 3D printer, since a long print can fail late.</li><li>Size the plate for two breadboards and the battery in more than one layout.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Prototype one</h4><ul class="did"><li>A laser-cut plate on the forearm. We only had two short velcro straps, enough for one side.</li><li>For the other side I designed a guide rail with printed brackets linking the plate to a bar under the arm.</li><li>Printed test cylinders at several sizes to check bracket fit before committing.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Day two: a printed chassis</h4><ul class="did"><li>Other teams were printing large chassis without failures, so we printed a one-piece sleeve with an adjustable handle.</li><li>It needed little iteration because the fit was dimensioned before printing, and the working first prototype was the fallback.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Sensors and electronics</h4><ul class="did"><li>Gas, ultrasonic distance (about 13 ft), temperature and humidity, and a ring LED.</li><li>From my research: the gas sensor needs a burn-in and a clean-air reference, and temperature can correct the ultrasonic reading.</li><li>Teammates owned the ESP32 code and the website. The OLED shows temperature, distance, humidity, and a gas rating, with a buzzer for unsafe gas.</li><li>All the wiring was blue and yellow, to match our team colors and the gauntlet.</li></ul></div></div></div></article>
 <article aria-labelledby="mr-h" class="sheet detail" hidden="" id="meditation-rock">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -795,11 +1148,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 7 of 7</span><br/><span class="mono">Fusion 360 · FDM</span></div>
 </div>
 
-<div class="lean-body"><div aria-label="Constraints" class="dims">
-<div><span class="n">7 days</span><span class="k">design to finished gift</span></div>
-<div><span class="n">~1.5×</span><span class="k">white filament on hand</span></div>
-<div><span class="n">2</span><span class="k">interchangeable tablets</span></div>
-</div><div class="gallery"><figure class="photo" id="meditation-rock-fig1">
+<div class="sf-figs" hidden=""><figure class="photo" id="meditation-rock-fig1">
 <img alt="The finished mountain lit from inside in teal, with a yin-yang symbol glowing through the front face and a gold meditating figure on the summit" src="img/medrock-final-yinyang.jpg"/>
 <figcaption>FIG. 1 · Finished piece with the yin-yang tablet in place</figcaption>
 </figure><figure class="photo" id="meditation-rock-fig2">
@@ -817,7 +1166,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="meditation-rock-fig6">
 <img alt="The finished mountain lit in magenta with the wu wei tablet installed and the spare tablets displayed in front" loading="lazy" src="img/medrock-final-wuwei.jpg"/>
 <figcaption>FIG. 6 · The wu wei tablet, with the spares in their companion rocks</figcaption>
-</figure></div><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div></article>
 <article aria-labelledby="j-h" class="sheet detail" hidden="" id="jnj">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -827,23 +1176,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 7 of 7</span><br/><span class="mono">2 tasks</span></div>
 </div>
 
-<div class="lean-body"><div class="lean-extra"><h4>Details</h4>
-<ul class="did">
-<li>The ticket said <span class="mono">rotate_joint</span> was slow. It was 51% over spec (0.151 s against 0.100 s). <span class="mono">adjust_grip</span> was also out of spec, running 43% faster than spec (0.051 s against 0.090 s), which the ticket didn’t mention.</li>
-<li>My Task 1 fix didn’t hold up. It scaled each time by expected over measured, which always returns the expected value. The delays in the notebook were fixed sleep calls, so there was nothing to optimize, only commands to flag.</li>
-<li>In the simulation, response time and durability were calculated separately, so reinforcing the arm had no downside. I added a cross term so reinforcement slows response time and efficiency lowers durability.</li>
-<li>Response time (about 0.1 s) and durability (about 80) were plotted on one axis, so neither change showed up. I split them into two charts.</li>
-</ul>
-<h4>Command timing against spec</h4><div class="table-scroll" style="margin-top:12px">
-<table class="tbl" id="jnj-timing">
-<thead><tr><th>Command</th><th>Spec</th><th>Measured</th><th>Error</th></tr></thead>
-<tbody>
-<tr><td>move_arm</td><td>0.100 s</td><td>0.101 s</td><td>1%</td></tr>
-<tr class="pick"><td>rotate_joint</td><td>0.100 s</td><td>0.151 s</td><td>+51%</td></tr>
-<tr class="pick"><td>adjust_grip</td><td>0.090 s</td><td>0.051 s</td><td>−43%</td></tr>
-</tbody>
-</table>
-</div></div><div class="gallery"><figure class="photo" id="jnj-fig1">
+<div class="sf-figs" hidden=""><figure class="photo" id="jnj-fig1">
 <img alt="Annotated view of the robotic arm marking strain at actuator number 3, with links 3 and 4 labeled" src="img/jnj-strain-before.jpg"/>
 <figcaption>FIG. 1 · My annotation of the failure point: strain at actuator #3, between links 3 and 4</figcaption>
 </figure><figure class="photo" id="jnj-fig2">
@@ -855,7 +1188,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="jnj-fig4">
 <img alt="Exploded view of the arm with all eight actuators labeled" loading="lazy" src="img/jnj-actuator-map.jpg"/>
 <figcaption>FIG. 4 · All eight actuators mapped for the calibration schedule</figcaption>
-</figure></div><p class="note" style="margin:0">The arm renders are the simulation's own figures. The annotations, callouts, and target regions on them are mine.</p><p class="wip-note">Full write-up, with design rationale and process, in progress.</p></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>What was asked</h4><ul class="did"><li>A free online job simulation on Forage, built by Johnson &amp; Johnson MedTech’s Robotics and Controls team.</li><li>Task 1: a support ticket said a surgical arm was responding slowly. Using a Python notebook, diagnose it and write a diagnostic report.</li><li>Task 2: using a mechanical model of the arm and a simulation, find mechanical causes of the latency and write a design proposal with annotated figures.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Task 1: timing the commands</h4><ul class="did"><li>The ticket pointed at <span class="mono">rotate_joint</span>, so I timed all three commands against their specs.</li><li><span class="mono">rotate_joint</span> took 0.151 s against a 0.100 s spec, 51% slow. <span class="mono">adjust_grip</span> took 0.051 s against 0.090 s, 43% fast, which the ticket didn’t mention. <span class="mono">move_arm</span> was within 1%.</li><li>A command that runs faster than the controller expects is also a fault, since the actuator can overshoot, so I reported both.</li><li>Flagged only commands outside a 5% error band, and reported the run-to-run spread of about ±0.002 s.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Task 1: where my fix went wrong</h4><ul class="did"><li>My correction multiplied the measured time by expected over measured, which always returns the expected value. The improvement I reported was arithmetic, not a result.</li><li>The notebook’s delays were fixed sleep calls, so there was nothing in the code to optimize. What I should have delivered was the report of which commands were out of spec and by how much.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Task 2: design proposal</h4><ul class="did"><li>Traced the latency to strain at actuator #3, where the link above loads the joint, and to sensor misalignment at that actuator and at the end effector.</li><li>Proposed re-fixturing actuator #3 with correct alignment between links 3 and 4, reinforcing the structure around the failure point, and a recurring calibration schedule for all eight actuators.</li><li>Annotated the simulation’s arm renders to mark the failure point, the alignment, and the target regions.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Task 2: fixing the simulation</h4><ul class="did"><li>Response time and durability were computed separately, so the model let my proposal cut response time by about half and raise durability by about 10% at no cost.</li><li>Reinforcing a joint adds mass, and mass costs response time. I flagged this in the proposal and added a cross term: reinforcement now slows response time, and efficiency lowers durability.</li><li>Response time (about 0.1 s) and durability (about 80) were plotted on one axis, so neither change was visible. I split them into two charts, each with its own scale.</li></ul></div></div></div><p class="note" style="margin:0">The arm renders are the simulation's own figures. The annotations, callouts, and target regions on them are mine.</p></article>
 </section>
 <section aria-labelledby="s-h" class="home" id="skills" style="display:grid;gap:16px">
 <div class="section-head" style="border-bottom:0;padding-bottom:0">
@@ -885,7 +1218,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <script>
 (function () {
   var ids = ['gracilift', 'feeding-arm', 'mattel', 'rov', 'verteflex', 'chair', 'ecg-emg', 'hack', 'meditation-rock', 'jnj'];
-  var names = { gracilift: 'Gracilift', 'feeding-arm': 'Robotic Feeding Arm', mattel: 'Mattel', rov: 'Deep-Sea ROV', verteflex: 'VertiFlex', chair: 'Aluminum Chair', 'ecg-emg': 'ECG & EMG Front End', hack: 'HAcK 2023 Gauntlet', 'meditation-rock': 'Meditation Rock', jnj: 'Surgical Arm Controls' };
+  var names = { gracilift: 'Gracilift', 'feeding-arm': 'Robotic Feeding Arm', mattel: 'Mattel', rov: 'Deep-Sea ROV', verteflex: 'VertiFlex', chair: 'Aluminum Chair', 'ecg-emg': 'ECG & EMG Amplifier Circuit', hack: 'HAcK 2023 Gauntlet', 'meditation-rock': 'Meditation Rock', jnj: 'Surgical Arm Controls' };
   ids.forEach(function (id, i) {
     var art = document.getElementById(id);
     var top = document.createElement('div'); top.className = 'detail-nav';
@@ -902,14 +1235,14 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     var isProject = ids.indexOf(h) !== -1;
     document.querySelectorAll('.home').forEach(function (el) { el.hidden = isProject; });
     ids.forEach(function (id) { document.getElementById(id).hidden = id !== h; });
-    if (isProject) { window.scrollTo(0, 0); }
+    if (isProject) { var pa = document.getElementById(h); if (pa && pa._pickTab) pa._pickTab('ov'); window.scrollTo(0, 0); }
     else if (h) { var t = document.getElementById(h); if (t) t.scrollIntoView(); }
   }
   function show(h) {
     var isProject = ids.indexOf(h) !== -1;
     document.querySelectorAll('.home').forEach(function (el) { el.hidden = isProject; });
     ids.forEach(function (id) { document.getElementById(id).hidden = id !== h; });
-    if (isProject) { window.scrollTo(0, 0); }
+    if (isProject) { var pa = document.getElementById(h); if (pa && pa._pickTab) pa._pickTab('ov'); window.scrollTo(0, 0); }
     else if (h) { var t = document.getElementById(h); if (t) t.scrollIntoView(); }
   }
   document.addEventListener('click', function (e) {
@@ -919,6 +1252,8 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     e.preventDefault();
     if (a.classList.contains('xref')) {
       var t = document.getElementById(h);
+      var host = t && t.closest('article');
+      if (host && host._pickTab && t.closest('.pane-wu')) host._pickTab('wu');
       if (t) {
         t.scrollIntoView({ behavior: 'smooth', block: 'center' });
         t.classList.remove('xref-fade'); t.classList.add('xref-flash');
@@ -1027,20 +1362,20 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2026-06',
       where: 'UCLA, MAE 162E',
       outcome: 'Validated prototype; EMG study across 5 participants',
-      summary: 'A medical device prototype for a real clinical gap: the long, slow rehab after gracilis muscle transfer surgery, when patients have to relearn elbow flexion with a transplanted muscle.',
-      skills: ['SolidWorks', 'Assembly modeling', '3D printing', 'Brushless DC motors', 'CAN bus', 'Python', 'Motor control', 'Control tuning', 'Debugging', 'EMG sensing', 'Project management']
+      summary: 'A medical device prototype for a real clinical gap: the long, slow rehab after gracilis muscle transfer surgery, when patients have to relearn elbow flexion with a transplanted muscle. We progressed through a structured four-stage design review process, from an interview with a UCLA surgeon to a validated prototype. As project manager I kept five people working in parallel, with documentation and hardware setup for each subsystem. I also did most of the CAD, got the brushless motor running over CAN, and tuned its assist control in Python.',
+      skills: ['SolidWorks', 'Assembly modeling', '3D printing', 'Component selection', 'Brushless DC motors', 'Power wiring', 'CAN bus', 'Python', 'Motor control', 'Control tuning', 'Soldering', 'Debugging', 'EMG sensing', 'Project management']
     },
     'feeding-arm': {
       kind: { label: 'Course project', tier: 2 },
       name: 'Robotic Feeding Arm',
-      cardLabel: 'Built solo',
-      type: 'Course final project, built solo',
+      cardLabel: 'Proposed and built solo',
+      type: 'Course final project, self-proposed and built solo',
       role: 'Designed, built, and programmed it myself',
       where: 'UCLA BIOE 121 (Microcontrollers)',
-      when: 'Winter 2026, about two weeks',
+      when: 'Winter 2026',
       end: '2026-03',
-      outcome: 'Both joints under closed-loop position control; the inverse kinematics it was aimed at never got written',
-      summary: 'A two-joint assistive feeding arm for a microcontrollers final project, designed, printed, wired, and programmed solo in about two weeks. Joint-level closed-loop control worked. The inverse kinematics the project set out to reach did not get finished.',
+      outcome: 'Both joints calibrated and moving to commanded angles; stopped short of the inverse kinematics I set as my goal',
+      summary: 'An assistive feeding arm I proposed as my final project for a microcontrollers course, then designed, printed, wired, and programmed solo. It was my first time working with DC motors, motor drivers, and magnetic encoders. Both joints ended up calibrated and moving to commanded angles under closed-loop control. My own goal for the project went further, steering the spoon to coordinates with inverse kinematics, and I didn\u2019t get there in the time.',
       skills: ['SolidWorks', '3D printing', 'Magnetic encoders', 'I2C', 'Motor control', 'Closed-loop control', 'Soldering', 'Debugging']
     },
     'mattel': {
@@ -1053,7 +1388,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2025-08',
       where: 'Mattel, El Segundo, CA',
       outcome: '2,000+ trials; design guidelines presented up to SVP level',
-      summary: 'A product engineering internship on Hot Wheels track testing. Details are limited because the work is proprietary.',
+      summary: 'Built an extendable test fixture and a modular track with swappable texture tiles, then planned the test matrix, ran the program, and presented the results.',
       skills: ['Fixture design', 'Test planning', 'SolidWorks', '3D printing', 'Laser cutting', 'Excel', 'Data analysis', 'Technical presentation']
     },
     'rov': {
@@ -1065,8 +1400,8 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       when: 'Nov 2024\u2013June 2025',
       end: '2025-06',
       where: 'UCLA Eagle Research Lab',
-      outcome: 'Leak isolated; the vehicle was never cleared for a depth deployment',
-      summary: 'A remotely operated vehicle built to collect coral and water samples at 100 to 150 m. I was the mechanical subsystem lead, focused on keeping the electronics housing sealed.',
+      outcome: 'Leak narrowed to the rear plate; the project was paused at the end of the term, before the 150 m dive',
+      summary: 'An ROV intended to collect coral and water samples at 100 to 150 m. I started on the suction and sample-collection subsystem, moved to buoyancy and flotation when that subsystem was cut from scope, and set the leak-test criteria for the electronics housing, narrowing a recurring leak to the rear plate with a pressurized bubble test.',
       skills: ['Leak testing', 'Pressure testing', 'Seals & O-rings', 'Cable routing', 'Wiring', 'Root cause analysis', 'SolidWorks']
     },
     'verteflex': {
@@ -1079,7 +1414,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2024-06',
       where: 'UCLA Biomedical Engineering Society',
       outcome: '3rd place, SB3C 2024; co-author on the conference abstract',
-      summary: 'A soft robotic vest for chronic lower back pain that nudges the wearer upright instead of bracing them rigidly. Built by a 12-person student team, it placed 3rd at SB3C 2024.',
+      summary: 'A soft robotic vest that nudges the wearer upright instead of bracing them rigidly. I proposed the thoracic pouch concept that pulls the shoulders back, ran the mold printing and casting, and built the assembly model the team presented from.',
       skills: ['Mold design', 'Silicone casting', 'Soft robotics', 'Compliant mechanisms', 'SolidWorks', 'Assembly modeling', 'Technical rendering', '3D printing', 'Fabrication']
     },
     'chair': {
@@ -1097,7 +1432,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     },
     'ecg-emg': {
       kind: { label: 'Course lab', tier: 2 },
-      name: 'ECG & EMG Front End',
+      name: 'ECG & EMG Amplifier Circuit',
       cardLabel: 'Built solo',
       type: 'Course lab, built and written up solo',
       role: 'Built, debugged, and characterized it myself',
@@ -1105,7 +1440,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2026-02',
       where: 'UCLA BIOE 121 (Microcontrollers)',
       outcome: 'Clean PQRST capture with live spectrum; characterized what each stage of the chain contributes',
-      summary: 'A biopotential front end built on a breadboard for a microcontrollers course lab: instrumentation amplifier, right leg drive, and integrator-held reference, streamed to a Pico 2 and plotted live with its FFT.',
+      summary: 'A biopotential amplifier circuit I built on a breadboard: instrumentation amplifier, right leg drive, integrator-held reference, streamed to a Pico 2 and plotted live with its FFT. I then removed one stage at a time and recorded what each one was doing.',
       skills: ['Analog circuit design', 'Instrumentation amplifiers', 'Biopotential sensing', 'Breadboarding', 'Oscilloscope & multimeter', 'Signal processing', 'FFT', 'Sampling & Nyquist', 'Arduino', 'Processing', 'Debugging']
     },
     'hack': {
@@ -1119,7 +1454,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       where: 'UCLA Samueli Engineering Transfer Center',
       outcome: 'Working gauntlet with live OLED and Mission Control website, delivered on the deadline',
       cert: { url: 'https://etransfercenter.seas.ucla.edu/2023_hack/', text: 'Official competition page', field: 'Event page' },
-      summary: 'A wearable rescue gauntlet with gas, distance, and temperature sensing, built by three people in 56 hours at UCLA\u2019s build competition for incoming transfer students. I led planning and the mechanical design.',
+      summary: 'A wearable rescue gauntlet with gas, distance, and temperature sensing, built by three people in 56 hours. I wrote the team\u2019s plan, which kept the first prototype off the 3D printer. On day two, after seeing other teams print reliably, we printed a one-piece chassis.',
       skills: ['SolidWorks', 'Laser cutting', '3D printing', 'Design for manufacturing', 'Risk-based planning', 'Team leadership', 'ESP32', 'Sensor selection', 'Rapid prototyping']
     },
     'meditation-rock': {
@@ -1145,7 +1480,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       cert: { url: 'https://www.theforage.com/completion-certificates/3w79S9RRBtn9noDWZ/q8m3gpN4ETXnjapPq_3w79S9RRBtn9noDWZ_68ec8d01a6857bd601b3fdeb_1762373875582_completion_certificate.pdf', text: 'View certificate (5 Nov 2025)' },
       where: 'Johnson & Johnson MedTech Robotics & Controls (Forage)',
       outcome: 'Diagnostic report and design proposal submitted',
-      summary: 'A two-part online exercise from Johnson & Johnson MedTech, built around a simulated surgical robotic arm.',
+      summary: 'A two-part online exercise from Johnson & Johnson MedTech. In the first task I diagnosed slow commands on a simulated surgical arm in Python. In the second I proposed mechanical fixes and tested them in the provided simulation.',
       skills: ['Python', 'Jupyter', 'Control system diagnostics', 'Error analysis', 'Diagnostic reporting', 'Technical writing', 'Annotated figures', 'matplotlib']
     }
   };
@@ -1154,7 +1489,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  var ORDER = ['type', 'role', 'outcome'];
+  var ORDER = ['type', 'role', 'when', 'where', 'outcome'];
   var HEAD = { type: 'Type', role: 'My role', when: 'When', where: 'Where', outcome: 'Outcome' };
 
   /* Brief content: what I did, the engineering calls worth noticing, and the takeaway. */
@@ -1162,32 +1497,40 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     'gracilift': {
       did: ['Led a five-person team through four staged design reviews, from defining the clinical problem with a UCLA surgeon to a validated prototype.',
             'Did about 80% of the CAD in SolidWorks, including the arm holder, the electronics bay, and the full assembly the rest of the device was built around.',
-            'Got the brushless motor flashed and running under torque control over CAN.',
+            'Wired the 24 V power supply, inline fuse, and motor power, checking each stage with a multimeter, then got the brushless motor running under torque control over CAN.',
             'Tuned and extended the assist control code in Python: safety limits, adjustable assistance, slack take-up, and a calibration step that finds the top of a patient\u2019s range on its own.',
             'Wrote documentation that let the team work in parallel: notes with each CAD handoff, step-by-step motor setup and troubleshooting docs, and microcontroller setup for the EMG subsystem.'],
       calls: ['We moved the motor in line with the axle instead of using a 90\u00b0 gear pair. The bay got wider, but we no longer depended on a printed gear lasting through testing.',
-              'Capped torque at 2 N\u00b7m and added an 8 rad/s limit no setting can override, after tuning showed one mistake could yank an arm.',
-              'Traced a motor that drove itself at "zero" assistance to a leftover speed target, and set it to zero so that term can only ever brake.',
-              'Checked the display and EMG hardware for power and protocol compatibility, and chose a display with open-source, well-documented firmware so teammates had examples to build from.'],
+              'Capped commanded torque at 2 N\u00b7m, the top of the assist range. During tuning, a damping value set too low made the motor reel in violently, so I also added a damping floor and heavy braking above 8 rad/s that no setting can override.',
+              'At zero assistance the motor still crept and pushed back when the axle was turned by hand. I traced it to a 1 rad/s speed target left in the first script, which kept the motor driving itself, and set it to zero so that with no assistance the motor only resists motion.',
+              'Checked the display and EMG hardware for power and protocol compatibility, and chose a display with open-source, well-documented firmware so teammates had examples to build from.',
+              'When the teammate first assigned to the motor had limited availability, moved him to jobs that didn\u2019t depend on anyone else (machining the winding axle, then designing the screen mount) and took the motor bring-up myself.',
+              'Used my own parts to keep work moving: three identical microcontrollers so teammates could build subsystems in parallel, and a stand-in test rig made from motors and a fixture left over from earlier projects so our de-risking test could run before the real motor arrived.']
     },
     'feeding-arm': {
-      did: ['Designed and printed the fixture, links, couplers, and magnet holders, holding a roughly 1 mm magnet-to-encoder gap.',
+      did: ['Proposed the project and worked out its scope with my TA: two joints swinging flat over the table, as a proof of concept for feeding.',
+            'Designed and printed the fixture, links, couplers, and magnet holders, holding a roughly 1 mm magnet-to-encoder gap.',
             'Wired a Pico 2, an H-bridge, two gearmotors, and two magnetic encoders on separate I2C buses.',
             'Wrote the calibration routine and closed-loop move-to-angle control for both joints.'],
-      calls: ['Wrapped encoder angles into \u2212180\u00b0 to 180\u00b0 so the arm stopped taking the long way around.',
-              'Rewrote every function to take the I2C bus as a parameter once the second encoder needed its own bus.'],
+      calls: ['Cut the arm from the four joints real feeding would need to two, enough to test whether the spoon could reach points on a grid.',
+              'Set each joint\u2019s zero in software with a calibration routine, so the encoder magnets didn\u2019t have to be mounted at an exact angle.',
+              'Put the same hex coupler on every motor shaft, so a link or magnet holder only had to fit one shape.',
+              'Wrapped encoder angles into \u2212180\u00b0 to 180\u00b0 so the arm stopped taking the long way around.',
+              'Rewrote every function to take the I2C bus as a parameter once the second encoder needed its own bus.']
     },
     'mattel': {
-      did: ['Designed and built an extendable test fixture with laser timing gates, from 6 to 72 in.',
-            'Redesigned a track as a modular build with swappable 3D-printed texture tiles.',
-            'Planned the test matrix, wrote the procedures, and ran more than 2,000 controlled trials.',
-            'Presented design guidelines to leadership up to the SVP level.'],
-      calls: ['Built for reuse: an extendable fixture and swappable texture tiles instead of one-off tracks.']
+      did: ['Designed and built an extendable test fixture with laser timing gates, adjustable from 6 to 72 in, replacing a fixed-length unit.',
+            'Remodeled a track in SolidWorks, later used by a staff engineer for a final prototype, and redesigned it as a modular track with swappable 3D-printed texture tiles.',
+            'Planned the test matrix, wrote the procedures, and ran more than 2,000 controlled trials across textures, cars, and speeds.',
+            'Analyzed the data in Excel and presented design guidelines to leadership up to the SVP level.',
+            'Worked with the model shop, laser-cutting area, and quality engineering, and was the only engineering intern on a cross-functional team in Mattel\u2019s 48-hour toy innovation competition.'],
+      calls: ['Made the fixture extendable and the texture tiles swappable, so one setup could cover different lengths and surfaces instead of a new track for each.']
     },
     'rov': {
-      did: ['Set the pass/fail leak check before any deployment: about 10 psi held for 10+ minutes with under 1 psi of drop.',
-            'Re-routed the electronics-bay wiring through a newly machined rear plate and serviced the O-rings.',
-            'Contributed to the sampling mounts and buoyancy calculations.'],
+      did: ['Started on the suction and sample-collection subsystem: early concepts and sketches, then a proof-of-concept test with a pump that turned out to be the wrong spec for the suction we needed.',
+            'Moved to buoyancy and flotation when time and budget cut the collection subsystem, and procured parts for other subsystems.',
+            'Set the pass/fail leak check before any deployment: about 10 psi held for 10+ minutes with under 1 psi of drop.',
+            'Re-routed the electronics-bay wiring through a newly machined rear plate, serviced the O-rings, and helped with testing and maintenance.'],
       calls: ['Proposed a pressurized bubble test that ruled out the front dome and pointed the leak at the rear plate.',
               'Flagged the unresolved leak as a deployment risk, which held the ROV back from its 150 m dive.'],
     },
@@ -1202,10 +1545,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     'chair': {
       did: ['Turned my own leg on the lathe and milled my own seat by hand; my seat was the one the group built on.',
             'Programmed the chair back in SolidCAM with my group: face mill, then end mill, then a peck-drilled hole.'],
-      calls: ['Drilled after milling: less depth to cut, better chip evacuation, and no rough surface left to deflect the drill.'],
+      calls: ['Drilled after milling: less depth to cut, better chip evacuation, and no rough surface left to deflect the drill.']
     },
     'ecg-emg': {
-      did: ['Built a multi-stage biopotential front end on a breadboard and streamed it to a Pico 2 with a live FFT.',
+      did: ['Built a multi-stage biopotential amplifier circuit on a breadboard and streamed it to a Pico 2 with a live FFT.',
             'Removed one stage at a time and recorded what each one was doing.',
             'Worked out the sampling rate from the bandwidth each signal needs.'],
       calls: ['Used the schematic itself as the build checklist, marking each component off as it went in.',
@@ -1230,6 +1573,21 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       calls: ['Timed all three commands and found two out of spec: one too slow, and one too fast that the ticket never mentioned.',
               'Added a tradeoff between response time and durability to the simulation, which had none.'],
     }
+  };
+
+  /* Which projects show a short form instead of the long write-up (empty = all full). */
+  var FORM = {"mattel": "short", "rov": "short", "verteflex": "short", "chair": "short", "ecg-emg": "short", "hack": "short", "meditation-rock": "short", "jnj": "short"};
+
+  /* Lead photo for each project's header. fig: the write-up figure it opens to in the viewer. */
+  var HERO = {
+    'gracilift': { src: 'img/gracilift-hero.jpg', fig: 'gracilift-fig2', alt: 'The Gracilift prototype in use: an arm strapped into the holder lifting a dumbbell, with live EMG on the touchscreen' },
+    'feeding-arm': { src: 'img/feeding-arm-full-setup.jpg', fig: 'feeding-arm-fig3', pos: 'center 60%', alt: 'The feeding arm on a desk, wired to the Pico 2, motor driver, and battery' },
+    'verteflex': { src: 'img/vf-thoracic-pouches.jpg', pos: 'center 30%', alt: 'The VertiFlex vest worn from behind, with two white thoracic pouches across the upper back' },
+    'chair': { src: 'img/chair-assembly-leg.jpg', pos: 'center 38%', alt: 'The finished aluminum chair with a turned leg beside it' },
+    'ecg-emg': { src: 'img/ecg-trace-spectrum.jpg', alt: 'A live ECG trace above its frequency spectrum' },
+    'hack': { src: 'img/hack-final-sign.jpg', pos: 'center 42%', alt: 'The finished sensor gauntlet next to a HAcK 2023 sign' },
+    'meditation-rock': { src: 'img/medrock-final-yinyang.jpg', alt: 'The finished mountain lamp lit from inside, with a yin-yang glowing through the front' },
+    'jnj': { src: 'img/jnj-strain-before.jpg', contain: true, alt: 'Annotated model of the surgical robot arm marking strain at actuator 3' }
   };
 
   function listHtml(cls, label, items) {
@@ -1267,27 +1625,187 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     g.setAttribute('aria-label', 'Project brief');
     var meta = ['type', 'role', 'when'].filter(function (k) { return d[k]; })
       .map(function (k) { return esc(d[k]); }).join('<span class="sep">/</span>');
+    var hero = HERO[id];
+    var heroHtml = hero ?
+      '<button type="button" class="phero' + (hero.contain ? ' contain' : '') + '" aria-label="Open photos">' +
+        '<img src="' + hero.src + '" alt="' + esc(hero.alt || '') + '"' + (hero.pos ? ' style="object-position:' + hero.pos + '"' : '') + '></button>' : '';
     g.innerHTML =
-      '<div class="brief-bar"><span>Overview</span></div>' +
+      '<div class="brief-bar"><span>Project brief</span></div>' +
       '<div class="brief-body">' +
-        (d.summary ? '<p class="gsum">' + esc(d.summary) + '</p>' : '') +
-        
-        '<div class="brief-more">' +
-          '<div class="brief-detail">' +
-            '<div class="glance-main">' +
-              '<div class="brief-left">' +
-                listHtml('did', 'What I did', br.did) +
-                listHtml('calls', 'Key decisions', br.calls) +
-              '</div>' +
-              '<div class="gspec">' + rows + '</div>' +
-            '</div>' +
-            
-            (chips ? '<div class="gskills"><span class="label">Skills used</span>' +
-                     '<div class="chips">' + chips + '</div></div>' : '') +
+        '<div class="brief-top' + (hero ? '' : ' nohero') + '">' +
+          '<div class="brief-main">' +
+            (d.summary ? '<p class="gsum">' + esc(d.summary) + '</p>' : '') +
+            '<div class="gspec gspec-row">' + rows + '</div>' +
           '</div>' +
+          heroHtml +
         '</div>' +
       '</div>';
     head.insertAdjacentElement('afterend', g);
+    /* A note marked top-note sits in the brief, right under the summary. */
+    var topNote = art.querySelector('.top-note');
+    if (topNote) g.querySelector('.brief-main').insertBefore(topNote, g.querySelector('.gspec'));
+
+    /* Everything after the brief is the long-form write-up. Collect it before adding the tabs. */
+    var rest = [];
+    for (var el = g.nextElementSibling; el; el = el.nextElementSibling) rest.push(el);
+
+    /* Key figures move up into the brief so both tabs share them. */
+    var dims = art.querySelector('.dims');
+    if (dims) g.querySelector('.brief-body').appendChild(dims);
+
+    /* Photo strip: every real photo on the page, in figure order. */
+    var figs = Array.prototype.slice.call(art.querySelectorAll('figure.photo')).filter(function (f) {
+      return !f.classList.contains('pending') && f.querySelector('img');
+    });
+    var strip;
+    if (figs.length) {
+      strip = '<div class="pstrip">' + figs.map(function (f, k) {
+        var im = f.querySelector('img'), cap = f.querySelector('figcaption');
+        return '<button type="button" class="pthumb" data-i="' + k + '" aria-label="' + esc(cap ? cap.textContent : 'Photo ' + (k + 1)) + '">' +
+               '<img src="' + im.getAttribute('src') + '" alt="" loading="lazy"></button>';
+      }).join('') + '</div>';
+    } else {
+      strip = '<p class="pnote">Photos coming soon.</p>';
+    }
+
+    var tabs = document.createElement('div');
+    tabs.className = 'ptabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.innerHTML =
+      '<button type="button" role="tab" class="ptab" data-tab="ov" aria-selected="true">Overview</button>' +
+      '<button type="button" role="tab" class="ptab" data-tab="wu" aria-selected="false">Full write-up <span class="rt"></span></button>';
+    g.insertAdjacentElement('afterend', tabs);
+
+    var ov = document.createElement('div');
+    ov.className = 'pane pane-ov';
+    ov.innerHTML =
+      '<div class="glance-main">' +
+        '<div class="brief-left">' +
+          listHtml('did', 'What I did', br.did) +
+          listHtml('calls', 'Key decisions', br.calls) +
+        '</div>' +
+        '<div class="ov-side">' +
+          (chips ? '<div class="gskills"><span class="label">Key skills</span><div class="chips">' + chips + '</div></div>' : '') +
+          '<div class="pphotos"><span class="label">Photos' + (figs.length ? ' <span class="pcount">' + figs.length + '</span>' : '') + '</span>' + strip + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="pgo" data-tab="wu">Read the full write-up →</button>';
+    tabs.insertAdjacentElement('afterend', ov);
+
+    var wu = document.createElement('div');
+    wu.className = 'pane pane-wu';
+    wu.hidden = true;
+    rest.forEach(function (el) { wu.appendChild(el); });
+    if (br.take) {
+      var tk = document.createElement('div');
+      tk.className = 'brief-take wu-take';
+      tk.innerHTML = '<span class="label">Looking back</span><p>' + esc(br.take) + '</p>';
+      wu.appendChild(tk);
+    }
+    ov.insertAdjacentElement('afterend', wu);
+
+    var wc = wu.cloneNode(true);
+    wc.querySelectorAll('pre, table, figure, .code').forEach(function (n) { n.remove(); });
+    var words = (wc.textContent || '').trim().split(/\s+/).length;
+    var mins = Math.max(1, Math.round(words / 200));
+    P[id]._rt = mins;
+    tabs.querySelector('.rt').textContent = '· ' + mins + ' min read';
+
+    if (FORM[id] === 'short') {
+      P[id]._short = true;
+      var wuTab = tabs.querySelector('[data-tab="wu"]');
+      var go = ov.querySelector('.pgo');
+      var notes = Array.prototype.slice.call(wu.querySelectorAll('.note'));
+      if (notes.length) {
+        var nb = document.createElement('div');
+        nb.className = 'ov-notes';
+        notes.forEach(function (n) { nb.appendChild(n); });
+        ov.insertBefore(nb, go);
+      }
+      var sfb = wu.querySelector('.sf-break');
+      if (sfb) {
+        if (figs.length) {
+          var sp = document.createElement('div');
+          sp.className = 'pphotos sf-photos';
+          sp.innerHTML = '<span class="label">Photos <span class="pcount">' + figs.length + '</span></span>' + strip;
+          sfb.appendChild(sp);
+          sfb.classList.add('has-photos');
+        }
+        wuTab.innerHTML = 'Breakdown <span class="rt">· short form</span>';
+        go.textContent = 'See the breakdown →';
+      } else {
+        wuTab.disabled = true;
+        wuTab.innerHTML = 'Full write-up <span class="rt">· coming soon</span>';
+        go.remove();
+      }
+    }
+
+    function pick(t) {
+      tabs.querySelectorAll('.ptab').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === t)); });
+      ov.hidden = t !== 'ov';
+      wu.hidden = t !== 'wu';
+    }
+    art.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tab]') : null;
+      if (b && art.contains(b)) {
+        pick(b.getAttribute('data-tab'));
+        var top = tabs.getBoundingClientRect().top + window.scrollY - 64;
+        if (window.scrollY > top || b.getAttribute('data-tab') === 'wu') window.scrollTo(0, top);
+        return;
+      }
+      var th = e.target.closest ? e.target.closest('.pthumb') : null;
+      if (th && art.contains(th)) return openLightbox(figs, +th.getAttribute('data-i'));
+      var hb = e.target.closest ? e.target.closest('.phero') : null;
+      if (hb && art.contains(hb) && figs.length) {
+        var hi = -1;
+        if (hero && hero.fig) hi = figs.indexOf(document.getElementById(hero.fig));
+        if (hi < 0) figs.forEach(function (f, k) { if (hi < 0 && f.querySelector('img').getAttribute('src') === hero.src) hi = k; });
+        return openLightbox(figs, Math.max(0, hi));
+      }
+      var wf = e.target.tagName === 'IMG' && e.target.closest ? e.target.closest('figure.photo') : null;
+      if (wf && wu.contains(wf)) {
+        var wi = figs.indexOf(wf);
+        if (wi >= 0) openLightbox(figs, wi);
+      }
+    });
+    /* A cross-reference link from the overview side should land in the write-up. */
+    art._pickTab = pick;
+  });
+
+  /* Lightbox for the photo strip: arrows, Esc, and click outside to close. */
+  var lb = document.createElement('div');
+  lb.className = 'lb';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Photo viewer');
+  lb.innerHTML =
+    '<button type="button" class="lb-x" aria-label="Close">×</button>' +
+    '<button type="button" class="lb-prev" aria-label="Previous photo">‹</button>' +
+    '<figure class="lb-fig"><img alt=""><figcaption></figcaption><span class="lb-n"></span></figure>' +
+    '<button type="button" class="lb-next" aria-label="Next photo">›</button>';
+  document.body.appendChild(lb);
+  var lbFigs = [], lbI = 0;
+  function lbShow() {
+    var f = lbFigs[lbI], im = f.querySelector('img'), cap = f.querySelector('figcaption');
+    lb.querySelector('img').src = im.getAttribute('src');
+    lb.querySelector('img').alt = im.getAttribute('alt') || '';
+    lb.querySelector('figcaption').textContent = cap ? cap.textContent : '';
+    lb.querySelector('.lb-n').textContent = (lbI + 1) + ' / ' + lbFigs.length;
+  }
+  function openLightbox(figs, i) { lbFigs = figs; lbI = i; lbShow(); lb.hidden = false; lb.querySelector('.lb-x').focus(); }
+  function lbClose() { lb.hidden = true; }
+  function lbStep(n) { lbI = (lbI + n + lbFigs.length) % lbFigs.length; lbShow(); }
+  lb.addEventListener('click', function (e) {
+    if (e.target.closest('.lb-x') || e.target === lb) return lbClose();
+    if (e.target.closest('.lb-prev')) return lbStep(-1);
+    if (e.target.closest('.lb-next')) return lbStep(1);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lbClose();
+    else if (e.key === 'ArrowLeft') lbStep(-1);
+    else if (e.key === 'ArrowRight') lbStep(1);
   });
 
   /* 2. Card labels and the experience badge on each thumbnail. */
@@ -1304,6 +1822,13 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       chipRow.innerHTML = d.skills.slice(0, 6).map(function (k) {
         return '<span class="chip">' + esc(k) + '</span>';
       }).join('');
+    }
+    var open = card.querySelector('.card-body .open');
+    if (open && d._rt && !card.querySelector('.card-rt')) {
+      var rt = document.createElement('span');
+      rt.className = 'card-rt' + (d._short ? '' : ' full');
+      rt.textContent = d._short ? 'Short form · full write-up coming soon' : 'Full write-up · ' + d._rt + ' min read';
+      open.insertAdjacentElement('beforebegin', rt);
     }
     var thumb = card.querySelector('.thumb');
     if (thumb && d.kind && !thumb.querySelector('.kind')) {
@@ -1380,5 +1905,4 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
   })();
 })();
 </script>
-
 </head></html>
