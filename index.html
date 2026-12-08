@@ -462,7 +462,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="section-head home">
 <h2 id="work-h">Selected Work</h2>
 <span class="label" id="proj-count">10 projects · click to open</span>
-</div><p class="work-note home"><strong>Site in progress.</strong> Gracilift and the Robotic Feeding Arm have full write-ups. The other projects are in short form for now, with full write-ups on the way.</p>
+</div><p class="work-note home"><strong>Site in progress.</strong> Some projects are presented in shorter form for now, and I’m still adding to them.</p>
 <div aria-label="Filter projects by category" class="filters home" role="group">
 <button aria-pressed="true" class="filter" data-filter="all" type="button">All</button>
 <button class="filter" data-filter="team" type="button">Team &amp; industry</button>
@@ -495,21 +495,21 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 </a>
 <a class="card" data-cats="mechanical test manufacturing team" href="#mattel">
-<div class="thumb" data-slot="thumb-mattel"><span class="big">2,000+ trials</span><span class="mono">Photos coming soon</span></div>
+<div class="thumb thumb-img thumb-photo" data-slot="thumb-mattel"><img alt="Jesse standing beside the Hot Wheels Design Center sign in El Segundo" src="img/mattel-hot-wheels-card.jpg"/></div>
 <div class="card-body">
 <span class="label">Internship · Summer 2025</span>
 <h3>Mattel: Hot Wheels Track Testing</h3>
-<p>Built an extendable test fixture and a modular track with swappable texture tiles, then planned and ran the test program.</p>
+<p>Built an extendable test fixture and a modular track with swappable texture tiles, then planned a test matrix and ran 2,000+ trials.</p>
 <div class="chips"><span class="chip">Fixture design</span><span class="chip">3D printing</span><span class="chip">Test planning</span><span class="chip">Excel</span></div>
 <span class="open">Open project →</span>
 </div>
 </a>
 <a class="card" data-cats="controls test mechanical team" href="#rov">
-<div class="thumb" data-slot="thumb-rov"><span class="big">Deep-Sea ROV</span><span class="mono">Photos coming soon</span></div>
+<div class="thumb thumb-img thumb-photo" data-slot="thumb-rov"><img alt="The ROV on a lab table, seen from above at an angle" src="img/rov-card.jpg"/></div>
 <div class="card-body">
 <span class="label">Research lab · 2024–25</span>
 <h3>Deep-Sea ROV</h3>
-<p>Set leak-test criteria for the electronics housing and narrowed a recurring leak to the rear plate with a pressurized bubble test.</p>
+<p>Sketched sample-collection concepts, rewired the electronics housing, and narrowed a recurring leak to the rear plate with a bubble test.</p>
 <div class="chips"><span class="chip">Leak testing</span><span class="chip">Seals &amp; O-rings</span><span class="chip">Wiring</span><span class="chip">Root cause</span></div>
 <span class="open">Open project →</span>
 </div>
@@ -889,7 +889,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <li>Wired a Raspberry Pi Pico 2, an L298N H-bridge, two gearmotors, a 9.6 V battery through a buck converter, and two MT6701 magnetic encoders on separate I2C buses.</li>
 <li><a class="xref" href="#feeding-arm-fig4">Wrote a calibration routine</a>: put the motor in coast, align the link by hand, and capture the encoder offset to set my own zero. The encoder reads the magnet’s absolute angle, so without this, wherever the magnet happened to be clamped would have set the arm’s zero.</li>
 <li>Wrote closed-loop move-to-angle control with a tolerance band and a settle count to cut jitter, refactored so one set of functions runs both joints.</li>
-<li>Got both joints calibrating and driving to commanded angles, with the first joint repeatable to within about 5 to 10°.</li>
+<li>Got both joints calibrating and driving to commanded angles, with the first joint repeatable to within about 5 to 10°. That is a lot of error for a precise arm. These were inexpensive hobby gearmotors, the kind usually sold for driving robot wheels, and their gearboxes have noticeable backlash and friction.</li>
 </ul>
 </div>
 <div>
@@ -926,7 +926,6 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div><span class="n">Solo</span><span class="k">design, build, code</span></div>
 <div><span class="n">2 joints</span><span class="k">closed-loop control</span></div>
 <div><span class="n">~1 mm</span><span class="k">magnet-to-encoder gap</span></div>
-<div><span class="n">±5–10°</span><span class="k">joint 1 repeatability</span></div>
 <div><span class="n">2 encoders</span><span class="k">on separate I2C buses</span></div>
 </div>
 <p class="note">Hardware: Raspberry Pi Pico 2, L298N H-bridge, TT gearmotors, MT6701 magnetic encoders (I2C), LM2596 buck converter, 9.6 V NiMH pack. Firmware written in the Arduino IDE.</p>
@@ -988,8 +987,20 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div><span class="n">6 → 72 in</span><span class="k">test length</span></div>
 <div><span class="n">−50%</span><span class="k">prototype-to-test time</span></div>
 <div><span class="n">2,000+</span><span class="k">controlled trials</span></div>
-<div><span class="n">~12</span><span class="k">cars tested</span></div>
-</div></div><p class="note top-note" style="margin:0">Photos coming soon from parts of the internship that were cleared for sharing, like the Toy Clash competition. My engineering drawings and test work from the internship weren’t cleared, so they won’t appear here.</p></article>
+<div><span class="n">36</span><span class="k">cars: 12 types, 3 of each</span></div>
+</div></div><p class="note top-note" style="margin:0">Engineering work from my main internship project is Mattel’s intellectual property, so the photos here are more just for fun!</p><div class="sf-figs" hidden=""><figure class="photo" id="mattel-fig1">
+<img alt="Jesse and five Toy Clash teammates on stage behind the foam board mock-up of the dinosaur mountain slide and the packaging mock-up" src="img/mattel-toy-clash-team.jpg"/>
+<figcaption>FIG. 1 · Toy Clash 2025. Our mountain mock-up, the packaging mock-up, and me holding the oversized key</figcaption>
+</figure><figure class="photo" id="mattel-fig2">
+<img alt="Jesse standing beside the Hot Wheels Design Center sign in El Segundo" loading="lazy" src="img/mattel-hot-wheels-sign.jpg"/>
+<figcaption>FIG. 2 · The entrance to the Hot Wheels Design Center in El Segundo</figcaption>
+</figure><figure class="photo" id="mattel-fig3">
+<img alt="Jesse with seven other R&amp;D interns in a conference room" loading="lazy" src="img/mattel-rd-interns.jpg"/>
+<figcaption>FIG. 3 · Some of my fellow R&amp;D interns after our final internship presentations</figcaption>
+</figure><figure class="photo" id="mattel-fig4">
+<img alt="Jesse making a heart with his hands next to a Barney costume character in the Mattel lobby" loading="lazy" src="img/mattel-barney.jpg"/>
+<figcaption>FIG. 4 · It was Bring Your Kid to Work Day, so there were a lot of festivities going on. I stopped by one of the exhibits to get a photo with Barney!</figcaption>
+</figure></div></article>
 <div style="display:contents">
 <!-- ROV -->
 <article aria-labelledby="r-h" class="sheet detail" hidden="" id="rov">
@@ -1001,7 +1012,25 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="dwg"><span class="label">Sheet 4 of 6</span><br/><span class="mono">Research team</span></div>
 </div>
 
-<div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The system</h4><ul class="did"><li>A remotely operated vehicle for collecting coral and water samples at 100 to 150 m.</li><li>The electronics sit in a sealed cylindrical housing, with a clear front dome for the camera and a rear plate where about a dozen cables pass through to the thrusters, lights, and claw.</li><li>A leak at depth would short out the electronics, so the housing had to pass a pressure check before any dive.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Where I worked</h4><ul class="did"><li>Started on the suction and sample-collection subsystem: early concepts and sketches, then a proof-of-concept test with a pump.</li><li>The pump turned out to be the wrong spec for the suction we needed, and the test failed.</li><li>When time and budget cut that subsystem from the scope, I moved to buoyancy and flotation, and procured parts for other subsystems.</li><li>Alongside that: leak testing, wiring, and maintenance on the electronics housing.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Tracking down a recurring leak</h4><ul class="did"><li>The housing kept failing the pressure-hold check: about 10 psi held for 10 minutes or more with under 1 psi of drop.</li><li>The body is solid, so the leak had to be at the front dome seal or at the rear plate with its cable penetrations.</li><li>We re-seated and re-lubricated every O-ring and gasket at the rear first. It still failed.</li><li>I proposed pressurizing the housing from inside and holding the front section underwater to watch for bubbles. There were none, which ruled out the dome and pointed to the rear plate.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Outcome</h4><ul class="did"><li>Two of the project leads sealed the rear penetrations with epoxy.</li><li>I flagged the unresolved leak as a deployment risk, which held the ROV back from its planned 150 m dive.</li><li>The project was paused at the end of the term, before the fix could be tested at depth.</li><li>The bubble test took minutes. We ran it after about a week of re-seating O-rings.</li></ul></div></div></div></article>
+<div class="sf-figs" hidden=""><figure class="photo" id="rov-fig1">
+<img alt="The ROV on a lab table from the front, showing the camera dome, two blue thruster covers, a claw and two lights" src="img/rov-front.jpg"/>
+<figcaption>FIG. 1 · The ROV from the front: camera dome, claw, and lights</figcaption>
+</figure><figure class="photo" id="rov-fig2">
+<img alt="The ROV from above at an angle, with the clear electronics housing between the thrusters" loading="lazy" src="img/rov-iso.jpg"/>
+<figcaption>FIG. 2 · From above, with the electronics housing between the thrusters</figcaption>
+</figure><figure class="photo" id="rov-fig3">
+<img alt="Hand sketches of two collection concepts: a funnel over a rotating sorting box, and a suction line feeding a box under the ROV frame" loading="lazy" src="img/rov-collection-concepts.jpg"/>
+<figcaption>FIG. 3 · Two of my collection concepts: a funnel over a rotating sorting box (left), and a suction line with the pump outside the box (right)</figcaption>
+</figure><figure class="photo" id="rov-fig4">
+<img alt="A cluttered lab table with the rear plate and its wires held up, and an iPad showing labeled photos of the wiring" loading="lazy" src="img/rov-rewiring.jpg"/>
+<figcaption>FIG. 4 · Rerouting the rear plate wiring, with my wire-labeling notes on the iPad</figcaption>
+</figure><figure class="photo" id="rov-fig5">
+<img alt="A gray Niskin water sampling bottle lying on a wood floor" loading="lazy" src="img/rov-niskin.jpg"/>
+<figcaption>FIG. 5 · The Niskin bottle the ROV carried for water samples</figcaption>
+</figure><figure class="photo" id="rov-fig6">
+<img alt="The team gathered around the ROV on a bench outdoors, with the yellow tether coiled on a cart" loading="lazy" src="img/rov-pool-checks.jpg"/>
+<figcaption>FIG. 6 · Pressure checks before a test at the campus pool</figcaption>
+</figure></div></article>
 <!-- VERTEFLEX -->
 <article aria-labelledby="v-h" class="sheet detail" hidden="" id="verteflex">
 <div class="sheet-head">
@@ -1036,7 +1065,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="verteflex-fig7">
 <img alt="A filled silicone mold curing on a bench beside mixing cups, a printed cylinder, and a tub of Ecoflex platinum cure silicone" loading="lazy" src="img/vf-casting-pour.jpg"/>
 <figcaption>FIG. 7 · A pour curing, with the Ecoflex and mixing cups alongside</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The device</h4><ul class="did"><li>A two-layer vest for chronic lower back pain, built by a 12-person team split into hardware, electrical, software, and project management. I was on hardware.</li><li>Inner compression layer: five flex sensors along the spine and IMUs at T1 and L5.</li><li>Outer layer: the soft robotics, air pumps, solenoid valves, and electronics.</li><li>It nudges the wearer upright instead of bracing the spine rigidly, which can weaken the muscles it supports, and sends posture data to a web app.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Thoracic pouches (my concept)</h4><ul class="did"><li>A lumbar brace alone only pushes forward on the lower back.</li><li>Inflating two pouches on the upper back puts the straps over them in tension and pulls the shoulders back. With the lumbar push, that makes a three-point bend.</li><li>I presented this subsystem at the technical symposium.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Molds and casting</h4><ul class="did"><li>Ran the mold printing and casting for the team’s pouch designs, and edited teammates’ mold files as the designs changed.</li><li>The ribbed cavity geometry, which makes a pouch bend as it fills instead of ballooning, was a teammate’s design. We printed many more molds and inserts than the photos show.</li><li>Suggested iterating wall thickness on the existing bulky pouch, and designed my own thinner pouches, cast hanging with the long side vertical and bonded in a hanging orientation.</li><li>Sealed cured pouches by clipping them to a rod and dipping the open ends in fresh silicone, so the chambers didn’t fill in.</li><li>The final vest used the bulkier pouch because it inflated reliably. I hadn’t settled the thinner pouches’ wall thickness by the deadline.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Assembly model</h4><ul class="did"><li>Built and kept the full assembly CAD current as parts moved and changed, set up for callouts and drawings.</li><li>Rendered it from several angles and in several line styles for the team’s presentations. It was a visual model; nothing in it was simulated.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Other subteams’ work</h4><ul class="did"><li>The project managers handled market sizing and clinical rationale, and the software team built the web app (React, Firebase, Node) and the live posture avatar.</li></ul></div></div></div><p class="note" style="margin:0">Published as VertiFlex in the SB3C 2024 abstract, where I am a listed co-author. Some of our own slides spell it VerteFlex; the abstract is the citable version.</p></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The device</h4><ul class="did"><li>A two-layer vest for chronic lower back pain, built by a 12-person team split into hardware, electrical, software, and project management. I was on hardware.</li><li>Inner compression layer: five flex sensors along the spine and IMUs at T1 and L5.</li><li>Outer layer: the soft robotics, air pumps, solenoid valves, and electronics.</li><li>It nudges the wearer upright instead of bracing the spine rigidly, which can weaken the muscles it supports, and sends posture data to a web app.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Thoracic pouches (my concept)</h4><ul class="did"><li>A lumbar brace alone only pushes forward on the lower back.</li><li>Inflating two pouches on the upper back puts the straps over them in tension and pulls the shoulders back. With the lumbar push, that makes a three-point bend.</li><li>I presented this subsystem at the technical symposium.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Molds and casting</h4><ul class="did"><li>Ran the mold printing and casting for the team’s pouch designs, and edited teammates’ mold files as the designs changed.</li><li>The ribbed cavity geometry, which makes a pouch bend as it fills instead of ballooning, was a teammate’s design. We printed many more molds and inserts than the photos show.</li><li>Suggested iterating wall thickness on the existing bulky pouch, and designed my own thinner pouches, cast hanging with the long side vertical and bonded in a hanging orientation.</li><li>Sealed cured pouches by clipping them to a rod and dipping the open ends in fresh silicone, so the chambers didn’t fill in.</li><li>The final vest used the bulkier pouch because it inflated reliably. I hadn’t settled the thinner pouches’ wall thickness by the deadline.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Assembly model</h4><ul class="did"><li>Built and kept the full assembly CAD current as parts moved and changed, set up for callouts and drawings.</li><li>Rendered it from several angles and in several line styles for the team’s presentations. It was a visual model; nothing in it was simulated.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Other subteams’ work</h4><ul class="did"><li>The project managers handled market sizing and clinical rationale, and the software team built the web app (React, Firebase, Node) and the live posture avatar.</li></ul></div></div></div><p class="note" style="margin:0">Published as VertiFlex in the SB3C 2024 abstract, where I am a listed co-author. Some of our own slides spell it VerteFlex; the abstract is the citable version.</p></article>
 </div>
 <!-- J&J -->
 <article aria-labelledby="ch-h" class="sheet detail" hidden="" id="chair">
@@ -1060,7 +1089,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="chair-fig4">
 <img alt="The underside of the chair assembly showing how the four legs seat into the base" loading="lazy" src="img/chair-underside.jpg"/>
 <figcaption>FIG. 4 · Underside: four legs screwed into the milled seat</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The assignment</h4><ul class="did"><li>A scale aluminum chair made three ways: turned on the lathe, milled by hand, and CNC machined.</li><li>Everyone machined their own leg and seat by hand. Groups of four then pooled their legs, built on the best seat, which was mine, and programmed the chair back for the CNC together.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Manual machining</h4><ul class="did"><li>Leg: aluminum dowel cut on the bandsaw, turned to dimension on the lathe with a limit on material removed per pass, then drilled and tapped.</li><li>Seat: vertical mill with an end mill, a center drill, and a drill.</li><li>Some shop dials were worn, so the handle reading and the tool position didn’t always match, and our first setups left a little room for slip.</li><li>My leg scored very high on tolerance and surface finish.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>CNC: chair back in SolidCAM</h4><ul class="did"><li>Set the coordinate system, then a face mill to flatten the stock and bring it to height in rough, rest, and finish passes.</li><li>A quarter-inch end mill for the groove, the holes in it, and the profile that mates to the seat, each in three passes.</li><li>A tool change to the drill for the hole joining back to seat, with a peck cycle to clear chips.</li><li>Drilled after milling: less depth to drill, better chip clearing, and no rough surface to deflect the drill.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>What I’d change</h4><ul class="did"><li>Fewer toolpaths. Each feature had its own rough, rest, and finish sequence with the same end mill. Roughing every feature in one pass and then finishing them together would cut air time for the same result.</li></ul></div></div></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The assignment</h4><ul class="did"><li>A scale aluminum chair made three ways: turned on the lathe, milled by hand, and CNC machined.</li><li>Everyone machined their own leg and seat by hand. Groups of four then pooled their legs, built on the best seat, which was mine, and programmed the chair back for the CNC together.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Manual machining</h4><ul class="did"><li>Leg: aluminum dowel cut on the bandsaw, turned to dimension on the lathe with a limit on material removed per pass, then drilled and tapped.</li><li>Seat: vertical mill with an end mill, a center drill, and a drill.</li><li>Some shop dials were worn, so the handle reading and the tool position didn’t always match, and our first setups left a little room for slip.</li><li>My leg scored very high on tolerance and surface finish.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>CNC: chair back in SolidCAM</h4><ul class="did"><li>Set the coordinate system, then a face mill to flatten the stock and bring it to height in rough, rest, and finish passes.</li><li>A quarter-inch end mill for the groove, the holes in it, and the profile that mates to the seat, each in three passes.</li><li>A tool change to the drill for the hole joining back to seat, with a peck cycle to clear chips.</li><li>Drilled after milling: less depth to drill, better chip clearing, and no rough surface to deflect the drill.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>What I’d change</h4><ul class="did"><li>Fewer toolpaths. Each feature had its own rough, rest, and finish sequence with the same end mill. Roughing every feature in one pass and then finishing them together would cut air time for the same result.</li></ul></div></div></div></article>
 <article aria-labelledby="e-h" class="sheet detail" hidden="" id="ecg-emg">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -1104,7 +1133,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="ecg-emg-fig11">
 <img alt="EMG trace during isometric contraction, dense sustained activity with no lifting or lowering phase" loading="lazy" src="img/ecg-emg-iso.jpg"/>
 <figcaption>FIG. 11 · Isometric, trying to lift a table that was not going to move</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The circuit</h4><ul class="did"><li>A course lab: a breadboard circuit that pulls a heartbeat out of the microvolt-scale signal on the skin, streams it to a Pico 2, and plots it live with its spectrum.</li><li>Three electrodes into an instrumentation amplifier, a right leg drive feeding common mode back into the body, an integrator holding the amplifier’s reference pin, and protection resistors and capacitors on the inputs.</li><li>The same circuit is behind the EMG sensing in my capstone.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Building and debugging</h4><ul class="did"><li>Used the schematic as the build record: installed components one at a time starting from the right leg drive, checked values, and marked each one off.</li><li>The circuit was correct the whole time. The fault was noise from my laptop being plugged in. Unplugging it brought up the heartbeat.</li><li>Since then I check the supply, grounding, and what else is plugged in before pulling components.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Removing one stage at a time</h4><ul class="did"><li>Right leg drive disconnected: the signal swung rail to rail (0 to 4095), with nothing readable.</li><li>Integrator replaced with a fixed 1.65 V reference: still readable, but the trace drifted up and down and the spectrum shifted toward lower frequencies.</li><li>Protection network bypassed: a deeper S deflection and clearer P peaks than with it, which suggests the network attenuates the P wave.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Choosing the sample rate</h4><ul class="did"><li>EMG (about 20 to 500 Hz) wants about 1 kHz. ECG (about 0.05 to 40 Hz) needs about 80 Hz.</li><li>The display set the rate: four heartbeats across 1024 points works out to 256 Hz, so I ran at 260.</li><li>260 Hz suits ECG but is too low for EMG, so the EMG traces show timing and envelope, not full spectral content.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>EMG on the bicep</h4><ul class="did"><li>Captured zero, mild, medium, and high exertion while lifting, plus an isometric case.</li><li>The lifting and lowering phases separated most clearly at mild and medium loads.</li><li>How fast I contracted seemed to change the amplitude more than the weight did.</li></ul></div></div></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The circuit</h4><ul class="did"><li>A course lab: a breadboard circuit that pulls a heartbeat out of the microvolt-scale signal on the skin, streams it to a Pico 2, and plots it live with its spectrum.</li><li>Three electrodes into an instrumentation amplifier, a right leg drive feeding common mode back into the body, an integrator holding the amplifier’s reference pin, and protection resistors and capacitors on the inputs.</li><li>The same circuit is behind the EMG sensing in my capstone.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Building and debugging</h4><ul class="did"><li>Used the schematic as the build record: installed components one at a time starting from the right leg drive, checked values, and marked each one off.</li><li>The circuit was correct the whole time. The fault was noise from my laptop being plugged in. Unplugging it brought up the heartbeat.</li><li>Since then I check the supply, grounding, and what else is plugged in before pulling components.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Removing one stage at a time</h4><ul class="did"><li>Right leg drive disconnected: the signal swung rail to rail (0 to 4095), with nothing readable.</li><li>Integrator replaced with a fixed 1.65 V reference: still readable, but the trace drifted up and down and the spectrum shifted toward lower frequencies.</li><li>Protection network bypassed: a deeper S deflection and clearer P peaks than with it, which suggests the network attenuates the P wave.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Choosing the sample rate</h4><ul class="did"><li>EMG (about 20 to 500 Hz) wants about 1 kHz. ECG (about 0.05 to 40 Hz) needs about 80 Hz.</li><li>The display set the rate: four heartbeats across 1024 points works out to 256 Hz, so I ran at 260.</li><li>260 Hz suits ECG but is too low for EMG, so the EMG traces show timing and envelope, not full spectral content.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>EMG on the bicep</h4><ul class="did"><li>Captured zero, mild, medium, and high exertion while lifting, plus an isometric case.</li><li>The lifting and lowering phases separated most clearly at mild and medium loads.</li><li>How fast I contracted seemed to change the amplitude more than the weight did.</li></ul></div></div></div></article>
 <article aria-labelledby="hk-h" class="sheet detail" hidden="" id="hack">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -1138,7 +1167,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="hack-fig8">
 <img alt="The final gauntlet from above, showing the yellow handle and the wiring on top" loading="lazy" src="img/hack-final-angle.jpg"/>
 <figcaption>FIG. 8 · Final gauntlet from another angle</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The challenge</h4><ul class="did"><li>HAcK is UCLA Samueli’s 56-hour build competition for incoming transfer students.</li><li>The 2023 scenario: a wearable gauntlet to guide a rescuer through rooms with fire, gas leaks, and people to rescue, with live sensor data on a Mission Control website.</li><li>Rules: provided parts only, an OLED required, a size limit, every print under 12 hours, and nothing assembled before the reveal.</li><li>Three people: a mechanical, an electrical, and a computer science major. I led planning and the mechanical side.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Planning the night before</h4><ul class="did"><li>Priorities: time first, a fully working prototype second, and a simple design.</li><li>Stay on the forearm. Sizing a hand costs time, and wires running over moving joints can break.</li><li>Keep the first chassis off the 3D printer, since a long print can fail late.</li><li>Size the plate for two breadboards and the battery in more than one layout.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Prototype one</h4><ul class="did"><li>A laser-cut plate on the forearm. We only had two short velcro straps, enough for one side.</li><li>For the other side I designed a guide rail with printed brackets linking the plate to a bar under the arm.</li><li>Printed test cylinders at several sizes to check bracket fit before committing.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Day two: a printed chassis</h4><ul class="did"><li>Other teams were printing large chassis without failures, so we printed a one-piece sleeve with an adjustable handle.</li><li>It needed little iteration because the fit was dimensioned before printing, and the working first prototype was the fallback.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Sensors and electronics</h4><ul class="did"><li>Gas, ultrasonic distance (about 13 ft), temperature and humidity, and a ring LED.</li><li>From my research: the gas sensor needs a burn-in and a clean-air reference, and temperature can correct the ultrasonic reading.</li><li>Teammates owned the ESP32 code and the website. The OLED shows temperature, distance, humidity, and a gas rating, with a buzzer for unsafe gas.</li><li>All the wiring was blue and yellow, to match our team colors and the gauntlet.</li></ul></div></div></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The challenge</h4><ul class="did"><li>HAcK is UCLA Samueli’s 56-hour build competition for incoming transfer students.</li><li>The 2023 scenario: a wearable gauntlet to guide a rescuer through rooms with fire, gas leaks, and people to rescue, with live sensor data on a Mission Control website.</li><li>Rules: provided parts only, an OLED required, a size limit, every print under 12 hours, and nothing assembled before the reveal.</li><li>Three people: a mechanical, an electrical, and a computer science major. I led planning and the mechanical side.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Planning the night before</h4><ul class="did"><li>Priorities: time first, a fully working prototype second, and a simple design.</li><li>Stay on the forearm. Sizing a hand costs time, and wires running over moving joints can break.</li><li>Keep the first chassis off the 3D printer, since a long print can fail late.</li><li>Size the plate for two breadboards and the battery in more than one layout.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Prototype one</h4><ul class="did"><li>A laser-cut plate on the forearm. We only had two short velcro straps, enough for one side.</li><li>For the other side I designed a guide rail with printed brackets linking the plate to a bar under the arm.</li><li>Printed test cylinders at several sizes to check bracket fit before committing.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Day two: a printed chassis</h4><ul class="did"><li>Other teams were printing large chassis without failures, so we printed a one-piece sleeve with an adjustable handle.</li><li>It needed little iteration because the fit was dimensioned before printing, and the working first prototype was the fallback.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Sensors and electronics</h4><ul class="did"><li>Gas, ultrasonic distance (about 13 ft), temperature and humidity, and a ring LED.</li><li>From my research: the gas sensor needs a burn-in and a clean-air reference, and temperature can correct the ultrasonic reading.</li><li>Teammates owned the ESP32 code and the website. The OLED shows temperature, distance, humidity, and a gas rating, with a buzzer for unsafe gas.</li><li>All the wiring was blue and yellow, to match our team colors and the gauntlet.</li></ul></div></div></div></article>
 <article aria-labelledby="mr-h" class="sheet detail" hidden="" id="meditation-rock">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -1188,7 +1217,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="jnj-fig4">
 <img alt="Exploded view of the arm with all eight actuators labeled" loading="lazy" src="img/jnj-actuator-map.jpg"/>
 <figcaption>FIG. 4 · All eight actuators mapped for the calibration schedule</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">Short form. The full write-up is coming soon.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>What was asked</h4><ul class="did"><li>A free online job simulation on Forage, built by Johnson &amp; Johnson MedTech’s Robotics and Controls team.</li><li>Task 1: a support ticket said a surgical arm was responding slowly. Using a Python notebook, diagnose it and write a diagnostic report.</li><li>Task 2: using a mechanical model of the arm and a simulation, find mechanical causes of the latency and write a design proposal with annotated figures.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Task 1: timing the commands</h4><ul class="did"><li>The ticket pointed at <span class="mono">rotate_joint</span>, so I timed all three commands against their specs.</li><li><span class="mono">rotate_joint</span> took 0.151 s against a 0.100 s spec, 51% slow. <span class="mono">adjust_grip</span> took 0.051 s against 0.090 s, 43% fast, which the ticket didn’t mention. <span class="mono">move_arm</span> was within 1%.</li><li>A command that runs faster than the controller expects is also a fault, since the actuator can overshoot, so I reported both.</li><li>Flagged only commands outside a 5% error band, and reported the run-to-run spread of about ±0.002 s.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Task 1: where my fix went wrong</h4><ul class="did"><li>My correction multiplied the measured time by expected over measured, which always returns the expected value. The improvement I reported was arithmetic, not a result.</li><li>The notebook’s delays were fixed sleep calls, so there was nothing in the code to optimize. What I should have delivered was the report of which commands were out of spec and by how much.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Task 2: design proposal</h4><ul class="did"><li>Traced the latency to strain at actuator #3, where the link above loads the joint, and to sensor misalignment at that actuator and at the end effector.</li><li>Proposed re-fixturing actuator #3 with correct alignment between links 3 and 4, reinforcing the structure around the failure point, and a recurring calibration schedule for all eight actuators.</li><li>Annotated the simulation’s arm renders to mark the failure point, the alignment, and the target regions.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Task 2: fixing the simulation</h4><ul class="did"><li>Response time and durability were computed separately, so the model let my proposal cut response time by about half and raise durability by about 10% at no cost.</li><li>Reinforcing a joint adds mass, and mass costs response time. I flagged this in the proposal and added a cross term: reinforcement now slows response time, and efficiency lowers durability.</li><li>Response time (about 0.1 s) and durability (about 80) were plotted on one axis, so neither change was visible. I split them into two charts, each with its own scale.</li></ul></div></div></div><p class="note" style="margin:0">The arm renders are the simulation's own figures. The annotations, callouts, and target regions on them are mine.</p></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>What was asked</h4><ul class="did"><li>A free online job simulation on Forage, built by Johnson &amp; Johnson MedTech’s Robotics and Controls team.</li><li>Task 1: a support ticket said a surgical arm was responding slowly. Using a Python notebook, diagnose it and write a diagnostic report.</li><li>Task 2: using a mechanical model of the arm and a simulation, find mechanical causes of the latency and write a design proposal with annotated figures.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Task 1: timing the commands</h4><ul class="did"><li>The ticket pointed at <span class="mono">rotate_joint</span>, so I timed all three commands against their specs.</li><li><span class="mono">rotate_joint</span> took 0.151 s against a 0.100 s spec, 51% slow. <span class="mono">adjust_grip</span> took 0.051 s against 0.090 s, 43% fast, which the ticket didn’t mention. <span class="mono">move_arm</span> was within 1%.</li><li>A command that runs faster than the controller expects is also a fault, since the actuator can overshoot, so I reported both.</li><li>Flagged only commands outside a 5% error band, and reported the run-to-run spread of about ±0.002 s.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Task 1: where my fix went wrong</h4><ul class="did"><li>My correction multiplied the measured time by expected over measured, which always returns the expected value. The improvement I reported was arithmetic, not a result.</li><li>The notebook’s delays were fixed sleep calls, so there was nothing in the code to optimize. What I should have delivered was the report of which commands were out of spec and by how much.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Task 2: design proposal</h4><ul class="did"><li>Traced the latency to strain at actuator #3, where the link above loads the joint, and to sensor misalignment at that actuator and at the end effector.</li><li>Proposed re-fixturing actuator #3 with correct alignment between links 3 and 4, reinforcing the structure around the failure point, and a recurring calibration schedule for all eight actuators.</li><li>Annotated the simulation’s arm renders to mark the failure point, the alignment, and the target regions.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Task 2: fixing the simulation</h4><ul class="did"><li>Response time and durability were computed separately, so the model let my proposal cut response time by about half and raise durability by about 10% at no cost.</li><li>Reinforcing a joint adds mass, and mass costs response time. I flagged this in the proposal and added a cross term: reinforcement now slows response time, and efficiency lowers durability.</li><li>Response time (about 0.1 s) and durability (about 80) were plotted on one axis, so neither change was visible. I split them into two charts, each with its own scale.</li></ul></div></div></div><p class="note" style="margin:0">The arm renders are the simulation's own figures. The annotations, callouts, and target regions on them are mine.</p></article>
 </section>
 <section aria-labelledby="s-h" class="home" id="skills" style="display:grid;gap:16px">
 <div class="section-head" style="border-bottom:0;padding-bottom:0">
@@ -1388,7 +1417,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2025-08',
       where: 'Mattel, El Segundo, CA',
       outcome: '2,000+ trials; design guidelines presented up to SVP level',
-      summary: 'Built an extendable test fixture and a modular track with swappable texture tiles, then planned the test matrix, ran the program, and presented the results.',
+      summary: 'Built an extendable test fixture and a modular track with swappable texture tiles, then planned a test matrix, ran 2,000+ trials, and presented the results.',
       skills: ['Fixture design', 'Test planning', 'SolidWorks', '3D printing', 'Laser cutting', 'Excel', 'Data analysis', 'Technical presentation']
     },
     'rov': {
@@ -1401,8 +1430,8 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       end: '2025-06',
       where: 'UCLA Eagle Research Lab',
       outcome: 'Leak narrowed to the rear plate; the project was paused at the end of the term, before the 150 m dive',
-      summary: 'An ROV intended to collect coral and water samples at 100 to 150 m. I started on the suction and sample-collection subsystem, moved to buoyancy and flotation when that subsystem was cut from scope, and set the leak-test criteria for the electronics housing, narrowing a recurring leak to the rear plate with a pressurized bubble test.',
-      skills: ['Leak testing', 'Pressure testing', 'Seals & O-rings', 'Cable routing', 'Wiring', 'Root cause analysis', 'SolidWorks']
+      summary: 'An ROV built to collect coral and water samples at 100 to 150 m. I sketched concepts for its sample-collection subsystem, moved to buoyancy and flotation when that subsystem was cut, and worked on the electronics housing: rewiring it through a new rear plate and narrowing a recurring leak with a bubble test.',
+      skills: ['Concept sketching', 'Leak testing', 'Pressure testing', 'Seals & O-rings', 'Cable routing', 'Wiring', 'Root cause analysis', 'Procurement']
     },
     'verteflex': {
       kind: { label: 'Design team', tier: 1 },
@@ -1519,20 +1548,51 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
               'Rewrote every function to take the I2C bus as a parameter once the second encoder needed its own bus.']
     },
     'mattel': {
-      did: ['Designed and built an extendable test fixture with laser timing gates, adjustable from 6 to 72 in, replacing a fixed-length unit.',
+      goal: ['I was asked to explore two kinds of track features: ones that randomize race outcomes, and ones that slow cars down.',
+             'Randomizing: most Hot Wheels race sets have two or more kids racing each other, and one kid’s car shouldn’t win every time.',
+             'Slowing: the work fed a Formula 1 race set, released after my internship. In real F1 the inside and outside of a turn matter, but at 1:64 scale those differences mostly wash out, so the track has to create them by slowing cars down.',
+             'I started from track textures, and from quality engineering’s existing speed test: a fixed 3D-printed fixture holding two laser gates 6 in apart.'],
+      did: ['Designed and built an extendable test fixture with laser timing gates, adjustable from 6 to 72 in, replacing that fixed-length unit.',
             'Remodeled a track in SolidWorks, later used by a staff engineer for a final prototype, and redesigned it as a modular track with swappable 3D-printed texture tiles.',
-            'Planned the test matrix, wrote the procedures, and ran more than 2,000 controlled trials across textures, cars, and speeds.',
+            'Planned a test matrix, wrote the procedures, and ran more than 2,000 controlled trials across textures, cars, and speeds.',
             'Analyzed the data in Excel and presented design guidelines to leadership up to the SVP level.',
-            'Worked with the model shop, laser-cutting area, and quality engineering, and was the only engineering intern on a cross-functional team in Mattel\u2019s 48-hour toy innovation competition.'],
-      calls: ['Made the fixture extendable and the texture tiles swappable, so one setup could cover different lengths and surfaces instead of a new track for each.']
+            'Worked with the model shop, laser-cutting area, and quality engineering to get parts made and tested.'],
+      calls: ['Made the fixture extendable and the texture tiles swappable, so one setup could cover different lengths and surfaces instead of a new track for each.'],
+      extra: [
+        { label: 'Toy Clash 2025', items: [
+          'Mattel’s intern competition: random teams of 7 to 10 from across the company had under 48 hours to concept, build, and pitch a new toy to judges and a full audience.',
+          'Our prompt was bathtime and dinosaurs. I was the only product engineering intern in the cohort, on a team with packaging, graphic design, computer science, and business interns.',
+          'We passed on a wind-up dinosaur that would leap out of the water to snatch an egg. Bathwater is too shallow for that kind of launch, and we couldn’t have shown it working in time.',
+          'We landed on a mountain that suction-cups to a tub wall at any height. A kid fills a cage of eggs with water and turns a key, and the eggs wash down a slide that splits three ways into the water, where a handheld mosasaurus catches them in its jaw.'] },
+        { label: 'My part in Toy Clash', items: [
+          'Set key dimensions with our packaging and design interns: a height a seated kid can reach, a slide long enough to be fun but still fit in a box, and eggs sized around choking-hazard rules for toddlers.',
+          'Gave every part a dimension and part number, so our packaging intern could size the box.',
+          'Built a to-scale mock-up from foam board, 3D-printed eggs, and a styrene slide left over from my track testing, directing our computer science intern on cuts and assembly.',
+          'Ran a live demo in our pitch: loaded the eggs, turned an oversized key so the audience could see it, and let them roll down the slide. I was still adjusting the slide minutes before we presented, so the eggs would roll at the right speed and toward the audience.'] }
+      ]
     },
     'rov': {
-      did: ['Started on the suction and sample-collection subsystem: early concepts and sketches, then a proof-of-concept test with a pump that turned out to be the wrong spec for the suction we needed.',
-            'Moved to buoyancy and flotation when time and budget cut the collection subsystem, and procured parts for other subsystems.',
-            'Set the pass/fail leak check before any deployment: about 10 psi held for 10+ minutes with under 1 psi of drop.',
-            'Re-routed the electronics-bay wiring through a newly machined rear plate, serviced the O-rings, and helped with testing and maintenance.'],
-      calls: ['Proposed a pressurized bubble test that ruled out the front dome and pointed the leak at the rear plate.',
-              'Flagged the unresolved leak as a deployment risk, which held the ROV back from its 150 m dive.'],
+      goal: ['A remotely operated vehicle meant to collect coral and water samples at 100 to 150 m, with a claw for coral and a Niskin bottle for water.',
+             'The electronics sit in a sealed housing, with a clear dome for the camera at the front and a rear plate where about a dozen cables pass through to the thrusters, lights, and claw.',
+             'A leak at depth would short out the electronics, so the housing had to pass a pressure check before any dive.'],
+      did: ['Started on the sample-collection subsystem, sketching concepts for catching coral once the claw breaks it off: a funnel over a rotating sorting box, a suction line into a box or bag under the frame, and a simpler funnel with no sorting.',
+            'Compared them on center-of-mass shift, drag, extra wiring into the electronics bay, and whether they blocked the claw or the camera view.',
+            'Helped set up and run a proof-of-concept pump test. The pump turned out to be underrated for the suction we needed.',
+            'When time and budget cut the collection subsystem, moved to buoyancy and flotation, and procured parts for other subsystems.',
+            'Photographed and labeled every wire on the rear plate before we moved the electronics into a newly machined aluminum housing with a new rear plate, then helped reroute the wiring and service the O-rings in the same swap.',
+            'Set a pass/fail leak check before any deployment: about 10 psi held for 10+ minutes with under 1 psi of drop.'],
+      calls: ['Put the suction pump outside the collection box in my sketches, so the rotating sorting box would not need its own seal against the suction.'],
+      extra: [
+        { label: 'Tracking down a recurring leak', items: [
+          'The housing kept failing the pressure-hold check.',
+          'The body is solid, so the leak had to be at the front dome seal or at the rear plate with its cable penetrations.',
+          'We re-seated and re-lubricated every O-ring and gasket at the rear first. It still failed.',
+          'I proposed pressurizing the housing from inside and holding the front section underwater to watch for bubbles. There were none, which ruled out the dome and pointed to the rear plate.',
+          'Two of the project leads later sealed the rear penetrations with epoxy. The project was paused at the end of the term, before that fix could be tested at depth.'] },
+        { label: 'Looking back', items: [
+          'Our pass/fail check was far below the real load. At 150 m, seawater pushes on the housing with about 220 psi, and our check used 10 psi pushing out from inside.',
+          'A proper qualification would have been a pressure-chamber test past dive depth, repeated over several cycles, before trusting the seals in open water.'] }
+      ]
     },
     'verteflex': {
       did: ['Proposed the thoracic pouches that pull the shoulders back, the subsystem I presented at the symposium.',
@@ -1576,7 +1636,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
   };
 
   /* Which projects show a short form instead of the long write-up (empty = all full). */
-  var FORM = {"mattel": "short", "rov": "short", "verteflex": "short", "chair": "short", "ecg-emg": "short", "hack": "short", "meditation-rock": "short", "jnj": "short"};
+  var FORM = {"mattel": "overview", "rov": "overview", "verteflex": "short", "chair": "short", "ecg-emg": "short", "hack": "short", "meditation-rock": "short", "jnj": "short"};
 
   /* Lead photo for each project's header. fig: the write-up figure it opens to in the viewer. */
   var HERO = {
@@ -1587,6 +1647,8 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     'ecg-emg': { src: 'img/ecg-trace-spectrum.jpg', alt: 'A live ECG trace above its frequency spectrum' },
     'hack': { src: 'img/hack-final-sign.jpg', pos: 'center 42%', alt: 'The finished sensor gauntlet next to a HAcK 2023 sign' },
     'meditation-rock': { src: 'img/medrock-final-yinyang.jpg', alt: 'The finished mountain lamp lit from inside, with a yin-yang glowing through the front' },
+    'mattel': { src: 'img/mattel-toy-clash-team.jpg', fig: 'mattel-fig1', pos: 'center 35%', alt: 'Jesse and his Toy Clash teammates on stage behind their dinosaur mountain mock-up' },
+    'rov': { src: 'img/rov-front.jpg', fig: 'rov-fig1', pos: 'center 45%', alt: 'The ROV from the front, with its camera dome, claw, and lights' },
     'jnj': { src: 'img/jnj-strain-before.jpg', contain: true, alt: 'Annotated model of the surgical robot arm marking strain at actuator 3' }
   };
 
@@ -1665,7 +1727,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
                '<img src="' + im.getAttribute('src') + '" alt="" loading="lazy"></button>';
       }).join('') + '</div>';
     } else {
-      strip = '<p class="pnote">Photos coming soon.</p>';
+      strip = '<p class="pnote">No photos yet.</p>';
     }
 
     var tabs = document.createElement('div');
@@ -1681,8 +1743,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     ov.innerHTML =
       '<div class="glance-main">' +
         '<div class="brief-left">' +
+          listHtml('did', 'The project', br.goal) +
           listHtml('did', 'What I did', br.did) +
           listHtml('calls', 'Key decisions', br.calls) +
+          (br.extra || []).map(function (x) { return listHtml('did', x.label, x.items); }).join('') +
         '</div>' +
         '<div class="ov-side">' +
           (chips ? '<div class="gskills"><span class="label">Key skills</span><div class="chips">' + chips + '</div></div>' : '') +
@@ -1711,7 +1775,15 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     P[id]._rt = mins;
     tabs.querySelector('.rt').textContent = '· ' + mins + ' min read';
 
-    if (FORM[id] === 'short') {
+    if (FORM[id] === 'overview') {
+      P[id]._ovOnly = true;
+      tabs.remove();
+      var bn = wu.querySelector('.detail-nav');
+      if (bn) art.appendChild(bn);
+      wu.remove();
+      var go0 = ov.querySelector('.pgo');
+      if (go0) go0.remove();
+    } else if (FORM[id] === 'short') {
       P[id]._short = true;
       var wuTab = tabs.querySelector('[data-tab="wu"]');
       var go = ov.querySelector('.pgo');
@@ -1734,8 +1806,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
         wuTab.innerHTML = 'Breakdown <span class="rt">· short form</span>';
         go.textContent = 'See the breakdown →';
       } else {
-        wuTab.disabled = true;
-        wuTab.innerHTML = 'Full write-up <span class="rt">· coming soon</span>';
+        tabs.remove();
+        var bn2 = wu.querySelector('.detail-nav');
+        if (bn2) art.appendChild(bn2);
+        wu.remove();
         go.remove();
       }
     }
@@ -1824,10 +1898,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
       }).join('');
     }
     var open = card.querySelector('.card-body .open');
-    if (open && d._rt && !card.querySelector('.card-rt')) {
+    if (open && d._rt && !d._ovOnly && !card.querySelector('.card-rt')) {
       var rt = document.createElement('span');
       rt.className = 'card-rt' + (d._short ? '' : ' full');
-      rt.textContent = d._short ? 'Short form · full write-up coming soon' : 'Full write-up · ' + d._rt + ' min read';
+      rt.textContent = d._short ? 'Short form' : 'Full write-up · ' + d._rt + ' min read';
       open.insertAdjacentElement('beforebegin', rt);
     }
     var thumb = card.querySelector('.thumb');
