@@ -345,6 +345,15 @@ figure.pending { display: none; }
 @media (prefers-reduced-motion: reduce) { .phero img { transition: none; } }
 /* Overview side column: skills, then the photo grid */
 .ov-side { display: grid; gap: 22px; align-content: start; min-width: 0; }
+.ov-story { display: grid; gap: 30px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.story-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 30px; align-items: start; }
+.story-row:nth-child(even) .story-fig { justify-self: center; max-width: 360px; }
+.story-fig { appearance: none; padding: 0; margin: 0; border: 1px solid var(--rule); background: #fff; cursor: zoom-in; display: grid; width: 100%; text-align: left; font: inherit; color: inherit; }
+.story-fig img { width: 100%; height: auto; display: block; }
+.story-cap { font-size: 0.78rem; line-height: 1.4; color: var(--ink-soft); padding: 8px 10px; border-top: 1px solid var(--rule); background: #fff; }
+.story-fig:hover { border-color: var(--accent); }
+.story-fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 820px) { .story-row { grid-template-columns: minmax(0, 1fr); } .story-row:nth-child(even) .story-fig { max-width: 300px; } }
 .ov-side .pstrip { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
 /* Write-up figures open in the same viewer */
 .pane-wu figure.photo img { cursor: zoom-in; }
@@ -987,19 +996,25 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div><span class="n">6 → 72 in</span><span class="k">test length</span></div>
 <div><span class="n">−50%</span><span class="k">prototype-to-test time</span></div>
 <div><span class="n">2,000+</span><span class="k">controlled trials</span></div>
-<div><span class="n">36</span><span class="k">cars: 12 types, 3 of each</span></div>
+<div><span class="n">12</span><span class="k">Hot Wheels car models tested, 3 of each</span></div>
 </div></div><p class="note top-note" style="margin:0">Engineering work from my main internship project is Mattel’s intellectual property, so the photos here are more just for fun!</p><div class="sf-figs" hidden=""><figure class="photo" id="mattel-fig1">
 <img alt="Jesse and five Toy Clash teammates on stage behind the foam board mock-up of the dinosaur mountain slide and the packaging mock-up" src="img/mattel-toy-clash-team.jpg"/>
 <figcaption>FIG. 1 · Toy Clash 2025. Our mountain mock-up, the packaging mock-up, and me holding the oversized key</figcaption>
+</figure><figure class="photo" id="mattel-fig5">
+<img alt="Illustration of a toddler in a bathtub holding a mosasaurus toy under a wall-mounted dinosaur mountain, with callouts for Pour, Twist, Release, Roll n Spray, Snap Em, and Empty the Belly" loading="lazy" src="img/mattel-toyclash-visual.jpg"/>
+<figcaption>FIG. 2 · The pitch illustration of the play pattern: pour, twist, release, and catch. Illustration by Bella Yuan, our team’s designer</figcaption>
+</figure><figure class="photo" id="mattel-fig6">
+<img alt="Exploded illustration of the toy's parts: the mosasaurus, egg cage with keys and lid, green top pieces, suction cups, the mountain body, and four slide sections ending in a three-way fork" loading="lazy" src="img/mattel-toyclash-parts.jpg"/>
+<figcaption>FIG. 3 · The set broken out into its parts. Illustration by Bella Yuan, our team’s designer</figcaption>
 </figure><figure class="photo" id="mattel-fig2">
 <img alt="Jesse standing beside the Hot Wheels Design Center sign in El Segundo" loading="lazy" src="img/mattel-hot-wheels-sign.jpg"/>
-<figcaption>FIG. 2 · The entrance to the Hot Wheels Design Center in El Segundo</figcaption>
+<figcaption>FIG. 4 · The entrance to the Hot Wheels Design Center in El Segundo</figcaption>
 </figure><figure class="photo" id="mattel-fig3">
 <img alt="Jesse with seven other R&amp;D interns in a conference room" loading="lazy" src="img/mattel-rd-interns.jpg"/>
-<figcaption>FIG. 3 · Some of my fellow R&amp;D interns after our final internship presentations</figcaption>
+<figcaption>FIG. 5 · Some of my fellow R&amp;D interns after our final internship presentations</figcaption>
 </figure><figure class="photo" id="mattel-fig4">
 <img alt="Jesse making a heart with his hands next to a Barney costume character in the Mattel lobby" loading="lazy" src="img/mattel-barney.jpg"/>
-<figcaption>FIG. 4 · It was Bring Your Kid to Work Day, so there were a lot of festivities going on. I stopped by one of the exhibits to get a photo with Barney!</figcaption>
+<figcaption>FIG. 6 · It was Bring Your Kid to Work Day, so there were a lot of festivities going on. I stopped by one of the exhibits to get a photo with Barney!</figcaption>
 </figure></div></article>
 <div style="display:contents">
 <!-- ROV -->
@@ -1063,8 +1078,8 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <img alt="Cured silicone pouches clamped with binder clips to a horizontal rod, hanging with their open ends dipped into a shallow pool of silicone on wax paper" loading="lazy" src="img/vf-sealing-rig.jpg"/>
 <figcaption>FIG. 6 · Sealing rig: pouches clipped to a rod and dipped open-end-down into fresh silicone, so they closed without collapsing the chambers</figcaption>
 </figure><figure class="photo" id="verteflex-fig7">
-<img alt="A filled silicone mold curing on a bench beside mixing cups, a printed cylinder, and a tub of Ecoflex platinum cure silicone" loading="lazy" src="img/vf-casting-pour.jpg"/>
-<figcaption>FIG. 7 · A pour curing, with the Ecoflex and mixing cups alongside</figcaption>
+<img alt="Silicone work on a bench: a thick two-piece pouch being bonded on the left, an upright mold for a thin pouch variant on the right, with mixing cups and Ecoflex silicone" loading="lazy" src="img/vf-casting-pour.jpg"/>
+<figcaption>FIG. 7 · Two jobs at once: bonding the two halves of a thick pouch, which had to be printed in two pieces (left), and casting one of my thin variants in a mold standing upright (right)</figcaption>
 </figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The device</h4><ul class="did"><li>A two-layer vest for chronic lower back pain, built by a 12-person team split into hardware, electrical, software, and project management. I was on hardware.</li><li>Inner compression layer: five flex sensors along the spine and IMUs at T1 and L5.</li><li>Outer layer: the soft robotics, air pumps, solenoid valves, and electronics.</li><li>It nudges the wearer upright instead of bracing the spine rigidly, which can weaken the muscles it supports, and sends posture data to a web app.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Thoracic pouches (my concept)</h4><ul class="did"><li>A lumbar brace alone only pushes forward on the lower back.</li><li>Inflating two pouches on the upper back puts the straps over them in tension and pulls the shoulders back. With the lumbar push, that makes a three-point bend.</li><li>I presented this subsystem at the technical symposium.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>Molds and casting</h4><ul class="did"><li>Ran the mold printing and casting for the team’s pouch designs, and edited teammates’ mold files as the designs changed.</li><li>The ribbed cavity geometry, which makes a pouch bend as it fills instead of ballooning, was a teammate’s design. We printed many more molds and inserts than the photos show.</li><li>Suggested iterating wall thickness on the existing bulky pouch, and designed my own thinner pouches, cast hanging with the long side vertical and bonded in a hanging orientation.</li><li>Sealed cured pouches by clipping them to a rod and dipping the open ends in fresh silicone, so the chambers didn’t fill in.</li><li>The final vest used the bulkier pouch because it inflated reliably. I hadn’t settled the thinner pouches’ wall thickness by the deadline.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>Assembly model</h4><ul class="did"><li>Built and kept the full assembly CAD current as parts moved and changed, set up for callouts and drawings.</li><li>Rendered it from several angles and in several line styles for the team’s presentations. It was a visual model; nothing in it was simulated.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">05</span>Other subteams’ work</h4><ul class="did"><li>The project managers handled market sizing and clinical rationale, and the software team built the web app (React, Firebase, Node) and the live posture avatar.</li></ul></div></div></div><p class="note" style="margin:0">Published as VertiFlex in the SB3C 2024 abstract, where I am a listed co-author. Some of our own slides spell it VerteFlex; the abstract is the citable version.</p></article>
 </div>
 <!-- J&J -->
@@ -1089,7 +1104,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </figure><figure class="photo" id="chair-fig4">
 <img alt="The underside of the chair assembly showing how the four legs seat into the base" loading="lazy" src="img/chair-underside.jpg"/>
 <figcaption>FIG. 4 · Underside: four legs screwed into the milled seat</figcaption>
-</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The assignment</h4><ul class="did"><li>A scale aluminum chair made three ways: turned on the lathe, milled by hand, and CNC machined.</li><li>Everyone machined their own leg and seat by hand. Groups of four then pooled their legs, built on the best seat, which was mine, and programmed the chair back for the CNC together.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Manual machining</h4><ul class="did"><li>Leg: aluminum dowel cut on the bandsaw, turned to dimension on the lathe with a limit on material removed per pass, then drilled and tapped.</li><li>Seat: vertical mill with an end mill, a center drill, and a drill.</li><li>Some shop dials were worn, so the handle reading and the tool position didn’t always match, and our first setups left a little room for slip.</li><li>My leg scored very high on tolerance and surface finish.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>CNC: chair back in SolidCAM</h4><ul class="did"><li>Set the coordinate system, then a face mill to flatten the stock and bring it to height in rough, rest, and finish passes.</li><li>A quarter-inch end mill for the groove, the holes in it, and the profile that mates to the seat, each in three passes.</li><li>A tool change to the drill for the hole joining back to seat, with a peck cycle to clear chips.</li><li>Drilled after milling: less depth to drill, better chip clearing, and no rough surface to deflect the drill.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>What I’d change</h4><ul class="did"><li>Fewer toolpaths. Each feature had its own rough, rest, and finish sequence with the same end mill. Roughing every feature in one pass and then finishing them together would cut air time for the same result.</li></ul></div></div></div></article>
+</figure></div><div class="sf-break"><p class="sf-note">A shorter version for now.</p><div class="sf-grid"><div class="sf-sec"><h4><span class="sf-n">01</span>The assignment</h4><ul class="did"><li>A scale aluminum chair made three ways: turned on the lathe, milled by hand, and CNC machined.</li><li>Everyone machined their own leg and seat by hand. Groups of four then pooled their legs, built on the best seat, which was mine, and programmed the chair back for the CNC together.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">02</span>Manual machining</h4><ul class="did"><li>Leg: aluminum dowel cut on the bandsaw, turned to dimension on the lathe with a limit on material removed per pass, then drilled and tapped.</li><li>Seat: vertical mill with an end mill, a center drill, and a drill.</li><li>Some shop dials were worn, so the handle reading and the tool position didn’t always match, and our first setups left a little room for slip.</li><li>My leg and seat both scored high on tolerance.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">03</span>CNC: chair back in SolidCAM</h4><ul class="did"><li>Set the coordinate system, then a face mill to flatten the stock and bring it to height in rough, rest, and finish passes.</li><li>A quarter-inch end mill for the groove, the holes in it, and the profile that mates to the seat, each in three passes.</li><li>A tool change to the drill for the hole joining back to seat, with a peck cycle to clear chips.</li><li>Drilled after milling: less depth to drill, better chip clearing, and no rough surface to deflect the drill.</li></ul></div><div class="sf-sec"><h4><span class="sf-n">04</span>What I’d change</h4><ul class="did"><li>Fewer toolpaths. Each feature had its own rough, rest, and finish sequence with the same end mill. Roughing every feature in one pass and then finishing them together would cut air time for the same result.</li></ul></div></div></div></article>
 <article aria-labelledby="e-h" class="sheet detail" hidden="" id="ecg-emg">
 <div class="sheet-head">
 <div style="display:grid;gap:6px;min-width:0">
@@ -1559,16 +1574,17 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
             'Worked with the model shop, laser-cutting area, and quality engineering to get parts made and tested.'],
       calls: ['Made the fixture extendable and the texture tiles swappable, so one setup could cover different lengths and surfaces instead of a new track for each.'],
       extra: [
-        { label: 'Toy Clash 2025', items: [
+        { label: 'Toy Clash 2025', fig: 'mattel-fig5', items: [
           'Mattel’s intern competition: random teams of 7 to 10 from across the company had under 48 hours to concept, build, and pitch a new toy to judges and a full audience.',
           'Our prompt was bathtime and dinosaurs. I was the only product engineering intern in the cohort, on a team with packaging, graphic design, computer science, and business interns.',
           'We passed on a wind-up dinosaur that would leap out of the water to snatch an egg. Bathwater is too shallow for that kind of launch, and we couldn’t have shown it working in time.',
           'We landed on a mountain that suction-cups to a tub wall at any height. A kid fills a cage of eggs with water and turns a key, and the eggs wash down a slide that splits three ways into the water, where a handheld mosasaurus catches them in its jaw.'] },
-        { label: 'My part in Toy Clash', items: [
+        { label: 'My part in Toy Clash', fig: 'mattel-fig6', items: [
           'Set key dimensions with our packaging and design interns: a height a seated kid can reach, a slide long enough to be fun but still fit in a box, and eggs sized around choking-hazard rules for toddlers.',
           'Gave every part a dimension and part number, so our packaging intern could size the box.',
           'Built a to-scale mock-up from foam board, 3D-printed eggs, and a styrene slide left over from my track testing, directing our computer science intern on cuts and assembly.',
-          'Ran a live demo in our pitch: loaded the eggs, turned an oversized key so the audience could see it, and let them roll down the slide. I was still adjusting the slide minutes before we presented, so the eggs would roll at the right speed and toward the audience.'] }
+          'Shaped the slide by trial and error, holding the styrene in place with bobby pins and rolling eggs down it until the curve kept enough speed, carried them through the corner toward the audience, and still followed the curve in Bella\u2019s drawing. Then I locked that shape in with foam-board supports underneath.',
+          'Ran a live demo in our pitch: loaded the eggs, turned an oversized key so the audience could see it, and let them roll down the slide.'] }
       ]
     },
     'rov': {
@@ -1651,6 +1667,22 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
     'rov': { src: 'img/rov-front.jpg', fig: 'rov-fig1', pos: 'center 45%', alt: 'The ROV from the front, with its camera dome, claw, and lights' },
     'jnj': { src: 'img/jnj-strain-before.jpg', contain: true, alt: 'Annotated model of the surgical robot arm marking strain at actuator 3' }
   };
+
+  /* Overview sections paired with a figure: text beside the image, stacked on phones. */
+  function storyHtml(extra, figs) {
+    var rows = (extra || []).filter(function (x) { return x.fig; });
+    if (!rows.length) return '';
+    return '<div class="ov-story">' + rows.map(function (x) {
+      var f = document.getElementById(x.fig);
+      var im = f && f.querySelector('img'), cap = f && f.querySelector('figcaption');
+      var ct = cap ? cap.textContent.replace(/^FIG\.\s*\d+\s*·\s*/, '') : '';
+      return '<div class="story-row"><div class="story-text">' + listHtml('did', x.label, x.items) + '</div>' +
+        (im ? '<button type="button" class="story-fig" data-i="' + Math.max(0, figs.indexOf(f)) + '" aria-label="Open image: ' + esc(ct) + '">' +
+          '<img src="' + im.getAttribute('src') + '" alt="' + esc(im.getAttribute('alt') || '') + '" loading="lazy">' +
+          '<span class="story-cap">' + esc(ct) + '</span></button>' : '') +
+        '</div>';
+    }).join('') + '</div>';
+  }
 
   function listHtml(cls, label, items) {
     if (!items || !items.length) return '';
@@ -1746,13 +1778,14 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
           listHtml('did', 'The project', br.goal) +
           listHtml('did', 'What I did', br.did) +
           listHtml('calls', 'Key decisions', br.calls) +
-          (br.extra || []).map(function (x) { return listHtml('did', x.label, x.items); }).join('') +
+          (br.extra || []).filter(function (x) { return !x.fig; }).map(function (x) { return listHtml('did', x.label, x.items); }).join('') +
         '</div>' +
         '<div class="ov-side">' +
           (chips ? '<div class="gskills"><span class="label">Key skills</span><div class="chips">' + chips + '</div></div>' : '') +
           '<div class="pphotos"><span class="label">Photos' + (figs.length ? ' <span class="pcount">' + figs.length + '</span>' : '') + '</span>' + strip + '</div>' +
         '</div>' +
       '</div>' +
+      storyHtml(br.extra, figs) +
       '<button type="button" class="pgo" data-tab="wu">Read the full write-up →</button>';
     tabs.insertAdjacentElement('afterend', ov);
 
@@ -1803,7 +1836,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
           sfb.appendChild(sp);
           sfb.classList.add('has-photos');
         }
-        wuTab.innerHTML = 'Breakdown <span class="rt">· short form</span>';
+        wuTab.innerHTML = 'Breakdown';
         go.textContent = 'See the breakdown →';
       } else {
         tabs.remove();
@@ -1826,6 +1859,10 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
         var top = tabs.getBoundingClientRect().top + window.scrollY - 64;
         if (window.scrollY > top || b.getAttribute('data-tab') === 'wu') window.scrollTo(0, top);
         return;
+      }
+      var sf = e.target.closest ? e.target.closest('.story-fig') : null;
+      if (sf && art.contains(sf)) {
+        return openLightbox(figs, +sf.getAttribute('data-i'));
       }
       var th = e.target.closest ? e.target.closest('.pthumb') : null;
       if (th && art.contains(th)) return openLightbox(figs, +th.getAttribute('data-i'));
