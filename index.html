@@ -889,7 +889,7 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 <div>
 <h4>Scoping it to two joints</h4>
-<p>I started by <a class="xref" href="#feeding-arm-fig1">sketching how many joints feeding takes</a>. Four motors would get close to real feeding motion, which was too much for a course project, so I cut it to a two-joint proof of concept. My TA suggested laying both links out flat so they swing over the table, and the test would be whether the spoon could hit points on a grid, not only sweep through an arc.</p>
+<p>I started by <a class="xref" href="#feeding-arm-fig1">sketching the motions feeding takes</a> and where the motors would go. My first concepts were an upright arm, and I noted that four motors would give almost functional feeding, though a rougher version could probably get by on three. Either was a lot for a course project, so I cut it to a two-joint proof of concept. My TA suggested laying both links out flat so they swing over the table, and that&rsquo;s the form the build took. The test would be whether the spoon could hit points on a grid, not only sweep through an arc.</p>
 </div>
 <div>
 <h4>What I built</h4>
@@ -916,12 +916,12 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 </div>
 <div class="col">
 <figure class="photo" id="feeding-arm-fig1">
-<img alt="Three hand sketches of a robot arm over a table: a two-joint version with a note that four motors may be too complex, a four-joint version noted as almost functional feeding, and a version over a grid with a note to verify the spoon can touch grid coordinates" loading="lazy" src="img/feeding-arm-concepts.jpg"/>
-<figcaption>FIG. 1 · Early sketches: a two-joint proof of concept, the four joints real feeding would take, and a grid to check where the spoon lands</figcaption>
+<img alt="Three hand sketches of a robot arm over a table: a two-joint version with a note that four motors may be too complex, a four-motor version noted as almost functional feeding, and a version over a grid with a note to verify the spoon can touch grid coordinates" loading="lazy" src="img/feeding-arm-concepts.jpg"/>
+<figcaption>FIG. 1 · Early concept sketches of an upright arm: two joints as a proof of concept, four for almost functional feeding, and a grid to check where the spoon lands. The final build swung two links flat over the table instead.</figcaption>
 </figure>
 <figure class="photo" id="feeding-arm-fig2">
-<img alt="SolidWorks model of the arm: printed base fixture holding the first motor, with a long truss-style link reaching out to the second joint" loading="lazy" src="img/feeding-arm-cad.jpg"/>
-<figcaption>FIG. 2 · SolidWorks model: base fixture and first link</figcaption>
+<img alt="SolidWorks model shown at an angle and from above: the two-piece base fixture holding the first motor, a truss link reaching out to the second motor&rsquo;s holder, and curved cutouts in the motor holder around the first motor&rsquo;s shaft" loading="lazy" src="img/feeding-arm-cad-views.jpg"/>
+<figcaption>FIG. 2 · SolidWorks model of the base fixture and first link, at an angle and from above. The curved cutouts in the motor holder are for the support arm.</figcaption>
 </figure>
 <figure class="photo" id="feeding-arm-fig3">
 <img alt="The full setup on a desk: the 3D-printed arm and gearmotors wired to the breadboard with the Pico 2, the motor driver, and the battery pack, connected to a laptop" loading="lazy" src="img/feeding-arm-full-setup.jpg"/>
@@ -946,37 +946,53 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
 <div class="col">
 <div>
 <h4>Iterating on fit</h4>
-<p>Encoder accuracy depends on the magnet sitting centered and about 1 mm above the sensor, so most of the mechanical work was tolerance work: <a class="xref" href="#feeding-arm-fig5">several versions of the base fixture</a>, plus <a class="xref" href="#feeding-arm-fig6">couplers and magnet holders</a> to get the gap right.</p>
-<p style="margin-top:10px">I put the same hex coupler on every motor shaft, so anything that attached to a shaft, a link or a magnet holder, only had to fit the hex. The first link is a cut-out truss to keep its mass down, and the final base fixture has an angled cutout for a support arm that would sweep under the first link and take some of its weight off the motor shaft.</p>
+<p>Encoder accuracy depends on the magnet sitting centered and about 1 mm above the sensor, so most of the mechanical work was tolerance work. I <a class="xref" href="#feeding-arm-sketches">sketched and dimensioned each part around the encoder</a> before printing anything.</p>
+<p style="margin-top:10px">The first motor sits with its shaft vertical, so the links swing flat over the table and their weight never pulls them around the joint. The base fixture prints in two pieces: a bottom piece that holds the first encoder, and a motor holder that fastens on top and sets the motor&rsquo;s height, so its magnet sits about 1 mm above the encoder. The motor holder also had to leave room for the first link to swing in front of it. <a class="xref" href="#feeding-arm-fig5">FIG. 6</a> shows an earlier version next to the final one.</p>
+<p style="margin-top:10px">I put the same hex coupler on every motor shaft, so anything that attached to a shaft, a link or a magnet holder, only had to fit the hex. The <a class="xref" href="#feeding-arm-fig6">couplers and magnet holders</a> took a few rounds of fit too. The first link is a cut-out truss to keep its mass down, and to check fits faster I printed just the end that couples onto the first motor (<a class="xref" href="#feeding-arm-link">FIG. 8</a>) instead of the whole link.</p>
+<p style="margin-top:10px">I also started on a support arm to take load off the first motor&rsquo;s shaft. It&rsquo;s a longer hex coupler (<a class="xref" href="#feeding-arm-fig6">the two on the top left of FIG. 7</a>) that fits over the magnet coupler on the motor&rsquo;s bottom shaft and reaches up to the underside of the first link. Supporting the link a short way out from the shaft takes some of the bending load off the coupler. The final motor holder has <a class="xref" href="#feeding-arm-fig2">curved cutouts</a> so the arm could swing through the motor&rsquo;s range of motion.</p>
+</div>
+<div>
+<h4>Why there&rsquo;s tape on the second encoder</h4>
+<p>Tape can be seen wrapped around the encoder holder under the second motor in <a class="xref" href="#feeding-arm-fig3">FIG. 3</a> and <a class="xref" href="#feeding-arm-fig4">FIG. 4</a>. The encoder wires had some stiffness to them, so when the fixture was just resting on a surface, they would push the encoder up and out of its holder. The holder was designed with small 3D-printed pins (not screws, since they aren&rsquo;t threaded) that plug through the encoder board&rsquo;s screw holes to hold it down. I iterated on their fit, but the pins came out a little too short and not quite thick enough to friction-fit and stay in. Those holes are tiny because the board is tiny. I was also keeping the holder as light as possible, since any mass at the end of the first link adds to the moment on the first joint.</p>
+<p style="margin-top:10px">By then the deliverable was almost due and I still needed to get to coding the control. I&rsquo;d already been through a few rounds of measuring, printing, and testing the pins, and each round took time I didn&rsquo;t have. The encoder only needed to stay roughly 1 mm from its magnet to read correctly, and tape held it there, so I taped it in place and moved on.</p>
 </div>
 <div>
 <h4>How far it got</h4>
-<p>Both joints ended up calibrated and moving to commanded angles under closed-loop control, with the first joint repeatable to within about 5 to 10°. The inverse kinematics I’d set as my goal would have been the next stage: sending a target coordinate over serial, solving the joint angles in Processing, and checking where the spoon lands against a grid. Getting the hardware working took the time I had.</p>
+<p>Both joints ended up calibrated and moving to commanded angles under closed-loop control, with the first joint repeatable to within about 5 to 10°. You won&rsquo;t see a second link in the photos. The first link was already a big lever arm on the first motor&rsquo;s shaft compared with the base holding it up, and when I tried putting more on the end of it, the base (which wasn&rsquo;t fixed to anything) tipped. Holding the base down just moved the problem to where the first link couples onto the motor shaft, which started to bend. So the second motor got a light pointer instead, mostly a piece of paper, as a reference for which way it was facing. The inverse kinematics I’d set as my goal would have been the next stage: sending a target coordinate over serial, solving the joint angles in Processing, and checking where the spoon lands against a grid. Getting the hardware working took the time I had.</p>
 </div>
 <div>
 <h4>What I'd do differently</h4>
 <ul class="did">
 <li>Solder and test every component at the start, not one motor and one encoder at a time.</li>
-<li>Log each issue and its fix as I go, instead of reconstructing it afterward.</li>
 <li>Record how the motor behaved at each voltage, PWM, and frequency setting, instead of tuning by trial and error.</li>
 <li>Replace on/off-style control with real PID and ramped PWM.</li>
 <li>Use motors with more consistent friction, or steppers or servos, for repeatable positioning.</li>
 <li>Write the code modular from the first version, so adding a second joint is a parameter, not a rewrite.</li>
+<li>Finish the support arm under the first link, so the motor shaft and coupler aren&rsquo;t carrying the whole lever arm.</li>
+<li>Screw the base fixture onto a piece of wood for stable calibration and testing. That was the plan, but the timeline didn&rsquo;t get me there.</li>
 </ul>
 </div>
 </div>
 <div class="col">
+<figure class="photo" id="feeding-arm-sketches">
+<img alt="Hand sketches: an exploded base fixture with an orange encoder pocket and printed pins above it, the dimensioned encoder board, the first link with the encoder holder under the second motor, and a reference frame from plus 90 to minus 90 degrees around the motor axle" loading="lazy" src="img/feeding-arm-design-sketches.jpg"/>
+<figcaption>FIG. 5 · Design sketches. Left: base fixture, the pins that hold the encoder board, and the board&rsquo;s dimensions. Top right: first link and the encoder holder under the second motor. Bottom right: the reference frame I wanted for calibration.</figcaption>
+</figure>
 <figure class="photo" id="feeding-arm-fig5">
 <img alt="3D-printed base fixture iterations in blue and black, laid out side by side" loading="lazy" src="img/feeding-arm-fixture-iterations.jpg"/>
-<figcaption>FIG. 5 · Base fixture iterations</figcaption>
+<figcaption>FIG. 6 · Base fixture iterations, an earlier version on the left and the final version on the right. In each pair, the back piece holds the encoder and the front piece fastens on top of it to hold the motor. The final motor holder (front right) has curved cutouts for the support arm.</figcaption>
 </figure>
 <figure class="photo" id="feeding-arm-fig6">
 <img alt="Printed parts on a table: five black hex-socket couplers with arms of different lengths, and a row of small hex couplers and magnet holders, one in blue" loading="lazy" src="img/feeding-arm-couplers.jpg"/>
-<figcaption>FIG. 6 · Hex couplers and magnet holders. The blue holder was the first version.</figcaption>
+<figcaption>FIG. 7 · Hex couplers and magnet holders. The two on the top left are support arm couplers, and the blue holder was the first version.</figcaption>
+</figure>
+<figure class="photo" id="feeding-arm-link">
+<img alt="Printed first link on a desk with the yellow second motor mounted at one end, an early L-shaped encoder holder above it, and a short cut-down copy of the link end with the hex socket below it" loading="lazy" src="img/feeding-arm-link-iterations.jpg"/>
+<figcaption>FIG. 8 · First link with the second motor mounted. Above it is an early encoder holder, and below it a cut-down link end, printed to test the hex fit and where the support arm would meet the link.</figcaption>
 </figure>
 <figure class="photo" id="feeding-arm-fig7">
 <img alt="Circuit diagram: Pico 2 connected to two MT6701 encoders with pull-up resistors, an L298N driver for two DC motors, and a buck converter from the battery" loading="lazy" src="img/feeding-arm-circuit.jpg"/>
-<figcaption>FIG. 7 · Circuit: Pico 2, encoders with pull-ups, H-bridge, buck converter</figcaption>
+<figcaption>FIG. 9 · Circuit: Pico 2, encoders with pull-ups, H-bridge, buck converter</figcaption>
 </figure>
 </div>
 </div>
@@ -1556,11 +1572,12 @@ figure.codefig { display: grid; gap: 6px; margin: 0; }
             'Designed and printed the fixture, links, couplers, and magnet holders, holding a roughly 1 mm magnet-to-encoder gap.',
             'Wired a Pico 2, an H-bridge, two gearmotors, and two magnetic encoders on separate I2C buses.',
             'Wrote the calibration routine and closed-loop move-to-angle control for both joints.'],
-      calls: ['Cut the arm from the four joints real feeding would need to two, enough to test whether the spoon could reach points on a grid.',
+      calls: ['Cut the arm to two joints as a proof of concept, swinging flat over the table, enough to test whether the spoon could reach points on a grid.',
               'Set each joint\u2019s zero in software with a calibration routine, so the encoder magnets didn\u2019t have to be mounted at an exact angle.',
               'Put the same hex coupler on every motor shaft, so a link or magnet holder only had to fit one shape.',
               'Wrapped encoder angles into \u2212180\u00b0 to 180\u00b0 so the arm stopped taking the long way around.',
-              'Rewrote every function to take the I2C bus as a parameter once the second encoder needed its own bus.']
+              'Rewrote every function to take the I2C bus as a parameter once the second encoder needed its own bus.',
+              'Taped the second encoder in place when my printed pins wouldn\u2019t friction-fit, so I could get to the control code before the deadline. Tape still held the roughly 1 mm magnet gap the sensor needed.']
     },
     'mattel': {
       goal: ['I was asked to explore two kinds of track features: ones that randomize race outcomes, and ones that slow cars down.',
